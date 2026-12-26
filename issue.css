@@ -2510,7 +2510,7 @@ body[data-current='cover'] :is(.masthead, .folio) {
   overflow: hidden;
   background: linear-gradient(#acacac, #f9f9f9);
 }
-.opening-film .runway video {
+.opening-film .runway :is(video, .first-turn) {
   position: absolute;
   left: 50%;
   top: 52%;
@@ -3910,7 +3910,7 @@ html.modal {
   .opening-copy p {
     font-size: var(--cover-size);
   }
-  .opening-film .runway video {
+  .opening-film .runway :is(video, .first-turn) {
     width: min(100vw, calc((var(--unit) - var(--film-top) - var(--film-bottom)) * 1.21));
     aspect-ratio: 23/20;
     top: calc(50% + (var(--film-top) - var(--film-bottom)) * 0.5);
@@ -3962,7 +3962,7 @@ html.modal {
   }
 }
 @media (min-width: 761px) and (max-aspect-ratio: 1/1) {
-  .opening-film .runway video {
+  .opening-film .runway :is(video, .first-turn) {
     width: min(114vw, 126svh);
     top: 53%;
   }
@@ -3983,7 +3983,7 @@ html.modal {
   }
 }
 @media (orientation: landscape) and (max-height: 590px) {
-  .opening-film .runway video {
+  .opening-film .runway :is(video, .first-turn) {
     width: min(124svh, 90vw);
     top: 51%;
   }
@@ -3999,7 +3999,7 @@ html.modal {
   .nameplate small {
     top: 103%;
   }
-  .opening-film .runway video {
+  .opening-film .runway :is(video, .first-turn) {
     mask-image:
       linear-gradient(90deg, transparent, #000 6% 94%, transparent),
       linear-gradient(transparent, #000 4.5% 95.5%, transparent);
@@ -6952,6 +6952,33 @@ body[data-current='onair'] .motion i {
   }
 }
 
+/* Both cuts share the exact same mask and model position. */
+.opening-film .runway .first-turn {
+  pointer-events: none;
+  visibility: hidden;
+}
+.opening-film .runway.on-paper .first-turn:not([hidden]) {
+  visibility: visible;
+}
+.opening-film .runway.on-paper video {
+  opacity: 0;
+}
+/* Let the fold travel across the four characters, even before the first frame.
+   Rotation is separate from the existing fit, pointer response and baseline. */
+body[data-current='cover'] #cover .nameplate a {
+  animation: turn-type 7.5s cubic-bezier(.35,0,.18,1) infinite;
+}
+body[data-current='cover'] #cover .nameplate a:nth-child(2) { animation-delay: .18s; }
+body[data-current='cover'] #cover .nameplate a:nth-child(3) { animation-delay: .36s; }
+body[data-current='cover'] #cover .nameplate a:nth-child(4) { animation-delay: .54s; }
+@keyframes turn-type {
+  0%, 14%, 100% { rotate: y 0deg; }
+  5% { rotate: y -46deg; }
+  10% { rotate: y 13deg; }
+}
+html.modal body[data-current='cover'] #cover .nameplate a {
+  animation-play-state: paused;
+}
 /* Second way through the issue: read his name. */
 .masthead .identity {
   margin-right: 0;

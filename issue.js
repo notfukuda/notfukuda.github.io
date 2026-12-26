@@ -296,13 +296,14 @@
     }
     if (!v.hasAttribute('src') && v.dataset.loop) v.src = 'edition/' + v.dataset.loop + '.mp4';
     v.muted = true;
-    if (v.paused) v.play().catch(() => {}); // The poster remains in Low Power Mode.
+    if (v.paused) v.play().catch(() => {});
   }
   function updateVideos() {
     updatePreview();
     syncAir();
     roll();
     const animate = !document.hidden && !calm() && !isModal();
+    syncCover(animate && visible.has(runwayFilm));
     visible.forEach((v) => (v === pair ? runPair() : animate ? playLoop(v) : v.pause()));
     labCycle();
   }
@@ -1735,7 +1736,45 @@ main.addEventListener('touchcancel', () => {
     ];
   }
 
+  // The first shot is also a small animated print. It can run before the MP4
+  // has buffered and in browsers that reserve video playback for a gesture.
   const runwayFilm = $('video', cover);
+  const firstTurn = $('.first-turn', cover);
+  runwayFilm.defaultMuted = true;
+  runwayFilm.muted = true;
+  runwayFilm.playsInline = true;
+  let coverEnabled = false;
+  let shotPlaying = false;
+  function showFirstTurn() {
+    const show = coverEnabled && !shotPlaying;
+    if (show) {
+      const path = thumb(runwayFilm.dataset.loop + '-start');
+      if (firstTurn.getAttribute('src') !== path) firstTurn.src = path;
+    }
+    firstTurn.hidden = !show;
+    cover.classList.toggle('on-paper', show && firstTurn.naturalWidth > 0);
+  }
+  function syncCover(enabled) {
+    coverEnabled = enabled;
+    if (!enabled) shotPlaying = false;
+    if (runwayFilm.autoplay !== enabled) runwayFilm.autoplay = enabled;
+    showFirstTurn();
+  }
+  firstTurn.addEventListener('load', showFirstTurn);
+  firstTurn.addEventListener('error', () => cover.classList.remove('on-paper'));
+  for (const event of ['emptied', 'waiting', 'pause', 'error']) {
+    runwayFilm.addEventListener(event, () => {
+      shotPlaying = false;
+      showFirstTurn();
+    });
+  }
+  runwayFilm.addEventListener('playing', () => {
+    if (!coverEnabled) return runwayFilm.pause();
+    shotPlaying = true;
+    showFirstTurn();
+  });
+  addEventListener('pageshow', updateVideos);
+
   function frameTitle() {
     const [l, r] = titleFit(runwayFilm.currentTime || 0);
     lead.style.setProperty('--left-fit', l.toFixed(4));
@@ -2298,6 +2337,8 @@ main.addEventListener('touchcancel', () => {
     return sync;
   })();
 
+  // Start the first spread during initial layout, before any observer or input.
+  if (pageFor(location.hash) <= 0 && scrollY < innerHeight * .8) visible.add(runwayFilm);
   setMotion(!reduced.matches);
   $$('.loop').forEach((v) => observer.observe(v));
   selectShelf(chosen);
