@@ -2,2216 +2,623 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AI時代のファッション編集長、福田京平。Business、Technology、Creativeを横断し、表現を実装する。">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>福田京平｜14:06 — Kyohei Fukuda</title>
+  <meta name="description" content="大阪・関西万博で上映された『Typo Chic』を表紙に、福田京平のAI映像作品を集めました。女性ファッション誌で20年、うち5年は『JELLY』編集長。編集とAIが結びついた話、カメラアプリの開発、アパレルブランドの制作を支えるFDC。巻末にはサウナでの話も。">
+  <meta name="theme-color" content="#0a0a0a">
   <link rel="canonical" href="https://notfukuda.com/">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://notfukuda.com/">
-  <meta property="og:title" content="福田京平 — AI時代のファッション編集長">
-  <meta property="og:description" content="Business・Technology・Creativeを横断するFDC、福田京平の動く雑誌。">
-  <meta property="og:image" content="https://notfukuda.com/og.png">
+  <meta property="og:title" content="福田京平｜14:06">
+  <meta property="og:description" content="記号を着せたら 大阪万博で上映されました">
+  <meta property="og:image" content="https://notfukuda.com/edition/cover-share.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="福田京平 — AI時代のファッション編集長">
-  <meta name="twitter:description" content="Business・Technology・Creativeを横断するFDC、福田京平の動く雑誌。">
-  <meta name="twitter:image" content="https://notfukuda.com/og.png">
-  <title>福田京平 — AI時代のファッション編集長</title>
-  <style>
-    :root {
-      --ink: #0a0a0a;
-      --paper: #f0ede5;
-      --white: #fbfaf6;
-      --red: #ff3a22;
-      --blue: #274cff;
-      --acid: #dfff00;
-      --rule-light: rgba(255,255,255,.34);
-      --rule-dark: rgba(10,10,10,.28);
-      --sans: "Helvetica Neue", Helvetica, Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-      --mincho: "Yu Mincho", "Hiragino Mincho ProN", "Hiragino Mincho Pro", serif;
-      --serif: Didot, "Bodoni 72", Bodoni, "Times New Roman", serif;
-    }
-
-    * { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      background: var(--ink);
-    }
-
-    body {
-      margin: 0;
-      overflow-x: hidden;
-      color: var(--white);
-      background: var(--ink);
-      font-family: var(--sans);
-      font-weight: 400;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; }
-    video { display: block; }
-
-    .grain {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      pointer-events: none;
-      opacity: .12;
-      mix-blend-mode: soft-light;
-      background:
-        repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 4px),
-        repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, transparent 1px 7px);
-    }
-
-    .site-ui {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      pointer-events: none;
-      color: #fff;
-      mix-blend-mode: difference;
-    }
-
-    .brand {
-      position: absolute;
-      top: 22px;
-      left: 24px;
-      z-index: 120;
-      text-decoration: none;
-      pointer-events: auto;
-    }
-
-    .brand b {
-      display: block;
-      font-family: var(--mincho);
-      font-size: 16px;
-      font-weight: 500;
-      letter-spacing: .18em;
-    }
-
-    .brand span,
-    .issue {
-      font-size: 9px;
-      line-height: 1.5;
-      letter-spacing: .2em;
-    }
-
-    .issue {
-      position: absolute;
-      top: 23px;
-      right: 24px;
-      text-align: right;
-    }
-
-    .chapter-nav {
-      position: absolute;
-      right: 24px;
-      top: 50%;
-      width: 88px;
-      transform: translateY(-50%);
-    }
-
-    .chapter-nav__line {
-      height: 1px;
-      background: rgba(255,255,255,.35);
-    }
-
-    .chapter-nav__line i {
-      display: block;
-      width: 12.5%;
-      height: 100%;
-      background: #fff;
-      transition: width .45s ease;
-    }
-
-    .chapter-nav__number {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 7px;
-      font-size: 9px;
-      letter-spacing: .18em;
-    }
-
-    .mini-nav {
-      position: absolute;
-      left: 24px;
-      bottom: 20px;
-      display: flex;
-      gap: 16px;
-      font-size: 8px;
-      letter-spacing: .16em;
-      pointer-events: auto;
-    }
-
-    .mini-nav a {
-      opacity: .62;
-      text-decoration: none;
-      transition: opacity .2s ease;
-    }
-
-    .mini-nav a:hover,
-    .mini-nav a:focus-visible { opacity: 1; }
-
-    .page {
-      position: relative;
-      min-height: 110svh;
-      overflow: hidden;
-      isolation: isolate;
-      border-bottom: 1px solid var(--rule-light);
-    }
-
-    .page--paper {
-      color: var(--ink);
-      background: var(--paper);
-      border-color: var(--rule-dark);
-    }
-
-    .running-head {
-      position: absolute;
-      top: 27px;
-      left: 50%;
-      z-index: 8;
-      transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      white-space: nowrap;
-      font-size: 8px;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-    }
-
-    .running-head::before,
-    .running-head::after {
-      content: "";
-      width: 68px;
-      border-top: 1px solid currentColor;
-      opacity: .55;
-    }
-
-    .page-no {
-      position: absolute;
-      right: 25px;
-      bottom: 22px;
-      z-index: 8;
-      font-family: var(--serif);
-      font-size: 12px;
-      letter-spacing: .12em;
-    }
-
-    .eyebrow {
-      font-size: 9px;
-      line-height: 1.4;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow::before {
-      content: "";
-      display: inline-block;
-      width: 44px;
-      margin-right: 12px;
-      border-top: 2px solid var(--red);
-      vertical-align: .3em;
-    }
-
-    .cover {
-      min-height: 100svh;
-      display: grid;
-      place-items: end start;
-      padding: 17vh 4vw 8vh;
-    }
-
-    .cover__video,
-    .cover__veil {
-      position: absolute;
-      inset: 0;
-    }
-
-    .cover__video {
-      z-index: -3;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      filter: saturate(.84) contrast(1.08);
-      transform: scale(1.03);
-      animation: cover-breathe 7s ease-in-out infinite alternate;
-    }
-
-    .cover__veil {
-      z-index: -2;
-      background:
-        linear-gradient(90deg, rgba(0,0,0,.6), rgba(0,0,0,.03) 66%),
-        linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.62));
-    }
-
-    @keyframes cover-breathe {
-      to { transform: scale(1.085) translateX(1.2%); }
-    }
-
-    .cover__masthead {
-      position: absolute;
-      top: 8vh;
-      left: -1vw;
-      right: -1vw;
-      z-index: 30;
-      margin: 0;
-      color: rgba(255,255,255,.94);
-      font-family: var(--mincho);
-      font-size: clamp(88px, 18vw, 284px);
-      font-weight: 500;
-      line-height: .72;
-      letter-spacing: -.11em;
-      white-space: nowrap;
-      text-shadow: 0 3px 30px rgba(0,0,0,.28);
-      pointer-events: none;
-    }
-
-    .cover__masthead span {
-      display: inline-block;
-      animation: masthead-drift 4.8s cubic-bezier(.45,0,.22,1) infinite alternate;
-    }
-
-    .cover__masthead span:nth-child(2) { animation-delay: -.9s; }
-    .cover__masthead span:nth-child(3) { animation-delay: -1.8s; }
-    .cover__masthead span:nth-child(4) { animation-delay: -2.7s; }
-
-    @keyframes masthead-drift {
-      from { transform: translate3d(-.6vw,-1vh,0); }
-      to { transform: translate3d(2vw,1.8vh,0); }
-    }
-
-    .cover__copy {
-      position: relative;
-      z-index: 4;
-      width: min(850px, 86vw);
-    }
-
-    .cover__copy h2 {
-      margin: 18px 0 0;
-      font-family: var(--mincho);
-      font-size: clamp(42px, 6vw, 94px);
-      font-weight: 500;
-      line-height: 1.08;
-      letter-spacing: -.055em;
-    }
-
-    .cover__scroll {
-      position: absolute;
-      right: 25px;
-      bottom: 58px;
-      z-index: 4;
-      font-size: 8px;
-      letter-spacing: .2em;
-      writing-mode: vertical-rl;
-    }
-
-    .cover__scroll::after {
-      content: "";
-      display: inline-block;
-      height: 64px;
-      margin-top: 10px;
-      border-right: 1px solid currentColor;
-      transform-origin: top;
-      animation: pulse-line 1.7s ease-in-out infinite;
-    }
-
-    @keyframes pulse-line {
-      0%, 100% { transform: scaleY(.22); opacity: .35; }
-      50% { transform: scaleY(1); opacity: 1; }
-    }
-
-    .fashion-feature {
-      min-height: 100svh;
-      color: var(--ink);
-      background: #e9e4da;
-      border-color: var(--rule-dark);
-    }
-
-    .fashion-feature__link {
-      position: absolute;
-      inset: 0;
-      display: block;
-      overflow: hidden;
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .fashion-feature__link:focus-visible {
-      outline: 4px solid var(--blue);
-      outline-offset: -8px;
-    }
-
-    .fashion-feature__grid {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, transparent 0 24.9%, rgba(10,10,10,.12) 25% 25.08%, transparent 25.1% 74.9%, rgba(10,10,10,.12) 75% 75.08%, transparent 75.1%),
-        linear-gradient(180deg, transparent 0 49.9%, rgba(10,10,10,.12) 50% 50.08%, transparent 50.1%);
-      pointer-events: none;
-    }
-
-    .fashion-feature__signal {
-      position: absolute;
-      top: 18vh;
-      right: -5vw;
-      width: 44vw;
-      height: 42vh;
-      background: var(--red);
-      transform: skewX(-9deg) rotate(-2deg);
-      animation: fashion-signal 5.5s cubic-bezier(.45,0,.2,1) infinite alternate;
-    }
-
-    @keyframes fashion-signal {
-      from { transform: translate3d(0,0,0) skewX(-9deg) rotate(-2deg); }
-      to { transform: translate3d(-5vw,4vh,0) skewX(5deg) rotate(2deg); }
-    }
-
-    .fashion-feature__content {
-      position: relative;
-      z-index: 3;
-      min-height: 100svh;
-      padding: 12vh 4vw 8vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .fashion-feature__kicker {
-      margin: 0;
-      font-size: 9px;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-    }
-
-    .fashion-feature__name {
-      position: relative;
-      z-index: 2;
-      margin: auto 0 5vh;
-      font-family: var(--serif);
-      font-size: clamp(92px, 16vw, 250px);
-      font-weight: 400;
-      line-height: .72;
-      letter-spacing: -.09em;
-      white-space: nowrap;
-      transition: transform .7s cubic-bezier(.2,.75,.2,1);
-    }
-
-    .fashion-feature__name em {
-      color: var(--blue);
-      font-weight: 400;
-    }
-
-    .fashion-feature__name sup {
-      display: inline-block;
-      margin-left: .08em;
-      font-family: var(--sans);
-      font-size: .07em;
-      letter-spacing: 0;
-      vertical-align: top;
-    }
-
-    .fashion-feature__lower {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 5vw;
-      align-items: end;
-      border-top: 1px solid currentColor;
-      padding-top: 3vh;
-    }
-
-    .fashion-feature__title {
-      margin: 0;
-      font-family: var(--sans);
-      font-size: clamp(34px, 5.4vw, 86px);
-      font-weight: 700;
-      line-height: .92;
-      letter-spacing: -.065em;
-    }
-
-    .fashion-feature__copy {
-      margin: 1.4vh 0 0;
-      font-family: var(--mincho);
-      font-size: clamp(14px, 1.35vw, 21px);
-      line-height: 1.65;
-      letter-spacing: .02em;
-    }
-
-    .fashion-feature__cta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 50px;
-      min-width: 290px;
-      min-height: 72px;
-      padding: 0 22px;
-      border: 1px solid currentColor;
-      background: rgba(233,228,218,.72);
-      font-size: 10px;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      transition: color .25s ease, background .25s ease, transform .25s ease;
-    }
-
-    .fashion-feature__cta::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      background: var(--red);
-    }
-
-    .fashion-feature__cta b {
-      margin-left: auto;
-      font-size: 22px;
-      font-weight: 400;
-      letter-spacing: 0;
-    }
-
-    .fashion-feature__vertical {
-      position: absolute;
-      top: 13vh;
-      right: 24px;
-      z-index: 4;
-      font-size: 8px;
-      letter-spacing: .22em;
-      writing-mode: vertical-rl;
-    }
-
-    .fashion-feature__link:hover .fashion-feature__name {
-      transform: translateX(1.8vw);
-    }
-
-    .fashion-feature__link:hover .fashion-feature__cta,
-    .fashion-feature__link:focus-visible .fashion-feature__cta {
-      color: #e9e4da;
-      background: var(--ink);
-      transform: translateY(-4px);
-    }
-
-    .fashion-feature {
-      min-height: 108svh;
-      color: var(--white);
-      background: #050505;
-      border-color: var(--rule-light);
-    }
-
-    .fashion-feature__link {
-      display: grid;
-      grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
-      background: #050505;
-    }
-
-    .fashion-feature__media {
-      position: relative;
-      grid-column: 2;
-      grid-row: 1;
-      min-width: 0;
-      overflow: hidden;
-      border-left: 1px solid rgba(255,255,255,.34);
-    }
-
-    .fashion-feature__media video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      filter: saturate(.86) contrast(1.05);
-      transform: scale(1.015);
-      transition: transform 1.4s cubic-bezier(.2,.7,.2,1), filter .5s ease;
-    }
-
-    .fashion-feature__media::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(5,5,5,.28), transparent 34%),
-        linear-gradient(180deg, transparent 68%, rgba(5,5,5,.48));
-      pointer-events: none;
-    }
-
-    .fashion-feature__media-label {
-      position: absolute;
-      left: 22px;
-      right: 22px;
-      bottom: 22px;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255,255,255,.7);
-      font-size: 8px;
-      letter-spacing: .18em;
-    }
-
-    .fashion-feature__copy-area {
-      position: relative;
-      z-index: 3;
-      grid-column: 1;
-      grid-row: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      padding: 12vh 3.5vw 14vh;
-      overflow: hidden;
-    }
-
-    .fashion-feature__copy-area::before {
-      content: "";
-      position: absolute;
-      top: 18vh;
-      left: -12vw;
-      z-index: -1;
-      width: 34vw;
-      height: 11vh;
-      background: var(--red);
-      transform: rotate(-5deg);
-      animation: fashion-bar 5.5s cubic-bezier(.45,0,.2,1) infinite alternate;
-    }
-
-    @keyframes fashion-bar {
-      to { transform: translateX(9vw) rotate(3deg); }
-    }
-
-    .fashion-feature__brand {
-      margin: 4vh 0 0;
-      font-family: var(--serif);
-      font-size: clamp(60px, 7vw, 114px);
-      font-weight: 400;
-      line-height: .8;
-      letter-spacing: -.07em;
-    }
-
-    .fashion-feature__brand em {
-      color: var(--ink);
-      font-weight: 400;
-    }
-
-    .fashion-feature__headline-jp {
-      position: relative;
-      margin: auto 0;
-      font-family: var(--mincho);
-      font-size: clamp(48px, 5.8vw, 94px);
-      font-weight: 500;
-      line-height: .94;
-      letter-spacing: -.065em;
-    }
-
-    .fashion-feature__headline-jp span {
-      display: inline-block;
-      color: var(--red);
-      font-family: var(--sans);
-      font-weight: 700;
-      transform: skewX(-7deg);
-    }
-
-    .fashion-feature__season {
-      padding-top: 2.2vh;
-      border-top: 1px solid rgba(255,255,255,.65);
-    }
-
-    .fashion-feature__season b {
-      display: block;
-      font-family: var(--sans);
-      font-size: clamp(25px, 3vw, 48px);
-      line-height: 1;
-      letter-spacing: -.045em;
-    }
-
-    .fashion-feature__season p {
-      margin: 10px 0 22px;
-      font-family: var(--mincho);
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    .fashion-feature__cta {
-      min-width: 0;
-      min-height: 58px;
-      color: var(--white);
-      background: transparent;
-      border-color: rgba(255,255,255,.72);
-    }
-
-    .fashion-feature__link:hover .fashion-feature__media video {
-      filter: saturate(1) contrast(1.08);
-      transform: scale(1.055);
-    }
-
-    .fashion-feature__link:hover .fashion-feature__cta,
-    .fashion-feature__link:focus-visible .fashion-feature__cta {
-      color: var(--ink);
-      background: var(--white);
-    }
-
-    .latest {
-      min-height: 155svh;
-      padding: 12vh 2.2vw 10vh;
-      background: #050505;
-    }
-
-    .latest__headline {
-      position: relative;
-      z-index: 5;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 4vw;
-      align-items: end;
-      margin-bottom: 5vh;
-    }
-
-    .latest__headline h2 {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(78px, 13vw, 205px);
-      font-weight: 400;
-      line-height: .68;
-      letter-spacing: -.065em;
-    }
-
-    .latest__intro {
-      width: min(330px, 27vw);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 18px;
-    }
-
-    .latest__more {
-      display: inline-flex;
-      align-items: center;
-      gap: 28px;
-      min-height: 42px;
-      padding: 0 14px 0 16px;
-      border: 1px solid rgba(255,255,255,.72);
-      color: var(--white);
-      background: rgba(255,255,255,.045);
-      font-size: 10px;
-      line-height: 1;
-      letter-spacing: .16em;
-      text-decoration: none;
-      transition: color .25s ease, background .25s ease, border-color .25s ease;
-    }
-
-    .latest__more::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      flex: 0 0 auto;
-      background: var(--red);
-    }
-
-    .latest__more::after {
-      content: "↗";
-      font-size: 15px;
-      line-height: 1;
-      letter-spacing: 0;
-    }
-
-    .latest__more:hover,
-    .latest__more:focus-visible {
-      color: var(--ink);
-      background: var(--white);
-      border-color: var(--white);
-      outline: 0;
-    }
-
-    .latest__headline p {
-      width: 100%;
-      margin: 0;
-      font-family: var(--mincho);
-      font-size: 13px;
-      line-height: 2;
-    }
-
-    .video-wall {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      grid-auto-rows: 9.3vw;
-      gap: 3px;
-    }
-
-    .reel-card {
-      position: relative;
-      overflow: hidden;
-      margin: 0;
-      background: #111;
-      cursor: pointer;
-      opacity: 0;
-      transform: translateY(34px) scale(.98);
-      transition: opacity .8s ease, transform 1s cubic-bezier(.2,.7,.2,1);
-    }
-
-    .reel-card:focus-visible {
-      outline: 2px solid var(--white);
-      outline-offset: -5px;
-    }
-
-    .is-active .reel-card {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .is-active .reel-card:nth-child(2) { transition-delay: .06s; }
-    .is-active .reel-card:nth-child(3) { transition-delay: .12s; }
-    .is-active .reel-card:nth-child(4) { transition-delay: .18s; }
-    .is-active .reel-card:nth-child(5) { transition-delay: .24s; }
-    .is-active .reel-card:nth-child(6) { transition-delay: .30s; }
-    .is-active .reel-card:nth-child(7) { transition-delay: .36s; }
-    .is-active .reel-card:nth-child(8) { transition-delay: .42s; }
-
-    .reel-card:nth-child(1) { grid-column: 1 / 6; grid-row: span 3; }
-    .reel-card:nth-child(2) { grid-column: 6 / 10; grid-row: span 3; }
-    .reel-card:nth-child(3) { grid-column: 10 / 13; grid-row: span 3; }
-    .reel-card:nth-child(4) { grid-column: 1 / 4; grid-row: span 3; }
-    .reel-card:nth-child(5) { grid-column: 4 / 8; grid-row: span 3; }
-    .reel-card:nth-child(6) { grid-column: 8 / 13; grid-row: span 3; }
-    .reel-card:nth-child(7) { grid-column: 1 / 7; grid-row: span 3; }
-    .reel-card:nth-child(8) { grid-column: 7 / 13; grid-row: span 3; }
-
-    .reel-card video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 1.2s ease;
-    }
-
-    .reel-card:hover video { transform: scale(1.055); }
-
-    .reel-card figcaption {
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      color: var(--white);
-      font-size: 8px;
-      line-height: 1.35;
-      letter-spacing: .15em;
-      mix-blend-mode: difference;
-    }
-
-    .reel-play {
-      position: relative;
-      flex: 0 0 auto;
-      width: 24px;
-      height: 24px;
-      margin-top: -8px;
-      border: 1px solid currentColor;
-      border-radius: 50%;
-    }
-
-    .reel-play::before {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: 52%;
-      width: 0;
-      height: 0;
-      border-top: 4px solid transparent;
-      border-bottom: 4px solid transparent;
-      border-left: 6px solid currentColor;
-      transform: translate(-42%, -50%);
-    }
-
-    .latest__claims {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      margin-top: 6vh;
-      border-top: 1px solid var(--rule-light);
-      border-bottom: 1px solid var(--rule-light);
-    }
-
-    .claim {
-      min-height: 25vh;
-      padding: 2.5vh 1.4vw;
-      border-right: 1px solid var(--rule-light);
-    }
-
-    .claim:last-child { border-right: 0; }
-
-    .claim b {
-      color: var(--red);
-      font-family: var(--serif);
-      font-size: clamp(40px, 6.5vw, 96px);
-      font-weight: 400;
-      line-height: .75;
-    }
-
-    .claim p {
-      margin: 5vh 0 0;
-      font-family: var(--mincho);
-      font-size: clamp(15px, 1.45vw, 22px);
-      line-height: 1.55;
-    }
-
-    .btc {
-      min-height: 175svh;
-      background: var(--paper);
-      color: var(--ink);
-    }
-
-    .btc__content {
-      position: relative;
-      z-index: 3;
-      padding: 14vh 4vw 10vh;
-    }
-
-    .btc__content h2,
-    .fdc__copy h2,
-    .seeing__copy h2,
-    .menu__copy h2 {
-      margin: 5vh 0 0;
-      font-family: var(--mincho);
-      font-size: clamp(54px, 9vw, 142px);
-      font-weight: 500;
-      line-height: 1.02;
-      letter-spacing: -.06em;
-    }
-
-    .btc__content h2 em {
-      color: var(--blue);
-      font-style: normal;
-    }
-
-    .btc__expansion {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      margin-top: 5vh;
-      border-top: 1px solid currentColor;
-      border-bottom: 1px solid currentColor;
-    }
-
-    .btc__expansion span {
-      display: flex;
-      align-items: baseline;
-      gap: .12em;
-      padding: 1.6vh 1.2vw 2vh;
-      border-right: 1px solid currentColor;
-      font-family: var(--serif);
-      font-size: clamp(20px, 2.7vw, 42px);
-      line-height: 1;
-      letter-spacing: -.03em;
-    }
-
-    .btc__expansion span:last-child { border-right: 0; }
-
-    .btc__expansion strong {
-      color: var(--blue);
-      font-size: 2.7em;
-      font-weight: 400;
-      line-height: .7;
-    }
-
-    .btc-transform {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      height: 52vh;
-      margin-top: 7vh;
-      overflow: hidden;
-      border: 1px solid currentColor;
-      background: #101010;
-    }
-
-    .btc-transform figure {
-      position: relative;
-      margin: 0;
-      overflow: hidden;
-    }
-
-    .btc-transform figure + figure { border-left: 1px solid var(--paper); }
-
-    .btc-transform video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .btc-transform figcaption {
-      position: absolute;
-      left: 14px;
-      bottom: 12px;
-      padding: 6px 9px;
-      color: var(--white);
-      background: rgba(0,0,0,.72);
-      font-size: 8px;
-      line-height: 1.5;
-      letter-spacing: .16em;
-    }
-
-    .btc-transform__bridge {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      z-index: 4;
-      transform: translate(-50%,-50%);
-      padding: 10px 16px;
-      color: var(--white);
-      background: var(--blue);
-      font-size: 9px;
-      letter-spacing: .16em;
-      white-space: nowrap;
-      animation: bridge-pulse 2.6s ease-in-out infinite alternate;
-    }
-
-    @keyframes bridge-pulse {
-      to { transform: translate(-50%,-50%) scale(1.06); }
-    }
-
-    .btc-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      margin-top: 7vh;
-      border-top: 1px solid currentColor;
-      border-bottom: 1px solid currentColor;
-    }
-
-    .btc-card {
-      position: relative;
-      min-height: 46vh;
-      padding: 3vh 2vw;
-      overflow: hidden;
-      border-right: 1px solid currentColor;
-    }
-
-    .btc-card:last-child { border-right: 0; }
-
-    .btc-card__letter {
-      position: absolute;
-      left: 1.4vw;
-      top: .06em;
-      color: var(--blue);
-      font-family: var(--serif);
-      font-size: clamp(110px, 13vw, 205px);
-      line-height: 1;
-      opacity: .94;
-      animation: letter-float 6s ease-in-out infinite alternate;
-    }
-
-    .btc-card:nth-child(2) .btc-card__letter { animation-delay: -2s; }
-    .btc-card:nth-child(3) .btc-card__letter { animation-delay: -4s; }
-
-    @keyframes letter-float {
-      to { transform: translate3d(-1.8vw, 3vh, 0) rotate(-2deg); }
-    }
-
-    .btc-card b {
-      position: relative;
-      z-index: 2;
-      display: block;
-      margin-left: clamp(76px, 8vw, 130px);
-      padding-top: 2vh;
-      color: var(--blue);
-      font-family: var(--serif);
-      font-size: clamp(18px, 2vw, 30px);
-      font-weight: 400;
-      letter-spacing: .08em;
-    }
-
-    .btc-card h3 {
-      position: relative;
-      z-index: 2;
-      margin: 15vh 0 0;
-      font-family: var(--mincho);
-      font-size: clamp(27px, 3vw, 48px);
-      font-weight: 500;
-    }
-
-    .btc-card p {
-      position: relative;
-      z-index: 2;
-      margin: 16px 0 0;
-      max-width: 26em;
-      font-size: 12px;
-      line-height: 2;
-    }
-
-    .fdc {
-      min-height: 135svh;
-      display: grid;
-      grid-template-columns: 46% 54%;
-      background: #070707;
-    }
-
-    .fdc__media {
-      position: relative;
-      overflow: hidden;
-      border-right: 1px solid var(--rule-light);
-    }
-
-    .fdc__media video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .fdc__media::after {
-      content: "FORWARD / DEPLOYED / CREATOR";
-      position: absolute;
-      left: 22px;
-      bottom: 24px;
-      padding-top: 8px;
-      border-top: 1px solid var(--white);
-      font-size: 9px;
-      line-height: 1.7;
-      letter-spacing: .2em;
-    }
-
-    .fdc__copy {
-      position: relative;
-      padding: 14vh 5vw 10vh;
-    }
-
-    .fdc__copy h2 {
-      font-size: clamp(48px, 7vw, 108px);
-    }
-
-    .fdc__copy h2 .fdc-mark {
-      display: block;
-      color: var(--red);
-      font-family: var(--serif);
-      font-size: 1.75em;
-      line-height: .72;
-      letter-spacing: -.06em;
-    }
-
-    .fdc__copy h2 small {
-      display: block;
-      margin-top: 2vh;
-      font-family: var(--sans);
-      font-size: .25em;
-      font-weight: 600;
-      line-height: 1.2;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    .fdc__copy h2 em {
-      color: var(--red);
-      font-style: normal;
-    }
-
-    .fdc__origin {
-      margin: 5vh 0 0;
-      padding: 2.3vh 0 2.3vh 22px;
-      border-left: 4px solid var(--red);
-      font-family: var(--mincho);
-      font-size: clamp(17px, 1.7vw, 25px);
-      line-height: 1.9;
-    }
-
-    .fdc__origin b { color: var(--red); }
-
-    .fdc__definition {
-      margin: 5vh 0 0;
-      padding: 3vh 0;
-      border-top: 1px solid var(--rule-light);
-      border-bottom: 1px solid var(--rule-light);
-      font-family: var(--mincho);
-      font-size: clamp(16px, 1.55vw, 23px);
-      line-height: 2;
-    }
-
-    .fdc__definition b {
-      display: inline-block;
-      margin-bottom: .7em;
-      color: var(--red);
-      font-family: var(--sans);
-      font-size: .76em;
-      letter-spacing: .12em;
-    }
-
-    .fdc__meaning {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      margin-top: 3vh;
-      border-top: 1px solid var(--rule-light);
-      border-bottom: 1px solid var(--rule-light);
-    }
-
-    .fdc__meaning span {
-      padding: 2.2vh 1vw;
-      border-right: 1px solid var(--rule-light);
-      font-family: var(--mincho);
-      font-size: clamp(14px, 1.2vw, 18px);
-      line-height: 1.6;
-      text-align: center;
-    }
-
-    .fdc__meaning span:last-child { border-right: 0; }
-
-    .fdc__not {
-      margin-top: 5vh;
-      font-size: clamp(25px, 3vw, 44px);
-      line-height: 1.35;
-      letter-spacing: -.02em;
-    }
-
-    .fdc__not span {
-      display: inline-block;
-      padding: 0 .12em;
-      color: var(--ink);
-      background: var(--red);
-      animation: red-pulse 2.6s ease-in-out infinite;
-    }
-
-    @keyframes red-pulse {
-      50% { transform: translateX(7px) skewX(-4deg); }
-    }
-
-    .seeing {
-      min-height: 145svh;
-      background: var(--paper);
-      color: var(--ink);
-    }
-
-    .seeing__video {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 38%;
-      height: 100%;
-      object-fit: cover;
-      filter: grayscale(1) contrast(1.1);
-      mix-blend-mode: multiply;
-    }
-
-    .seeing__copy {
-      position: relative;
-      z-index: 2;
-      margin-left: 38%;
-      padding: 14vh 4vw 10vh;
-    }
-
-    .seeing__copy h2.seeing__thesis {
-      margin-top: 4vh;
-      font-family: var(--sans);
-      font-size: clamp(42px, 6.2vw, 96px);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -.065em;
-    }
-
-    .seeing__thesis em {
-      color: var(--red);
-      font-style: normal;
-    }
-
-    .seeing__lead {
-      margin: 6vh 0 0;
-      font-family: var(--mincho);
-      font-size: clamp(28px, 3.7vw, 56px);
-      line-height: 1.4;
-      letter-spacing: -.035em;
-    }
-
-    .seeing__principle {
-      margin: 2vh 0 0;
-      color: var(--red);
-      font-family: var(--mincho);
-      font-size: clamp(20px, 2.2vw, 34px);
-      line-height: 1.6;
-    }
-
-    .framework {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      margin-top: 6vh;
-      border-top: 1px solid currentColor;
-      border-bottom: 1px solid currentColor;
-    }
-
-    .framework__step {
-      padding: 2.5vh 1.3vw 3vh;
-      border-right: 1px solid currentColor;
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity .7s ease, transform .85s ease;
-    }
-
-    .framework__step:last-child { border-right: 0; }
-
-    .is-active .framework__step {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .is-active .framework__step:nth-child(2) { transition-delay: .12s; }
-    .is-active .framework__step:nth-child(3) { transition-delay: .24s; }
-
-    .framework__step b {
-      display: block;
-      color: var(--red);
-      font-family: var(--serif);
-      font-size: clamp(42px, 5vw, 72px);
-      font-weight: 400;
-      line-height: 1;
-    }
-
-    .framework__step h3 {
-      margin: 2vh 0 0;
-      font-family: var(--mincho);
-      font-size: clamp(19px, 1.8vw, 28px);
-      font-weight: 500;
-      line-height: 1.5;
-    }
-
-    .framework__step p {
-      margin: 1.5vh 0 0;
-      font-size: 11px;
-      line-height: 1.9;
-    }
-
-    .framework__result {
-      margin: 5vh 0 0;
-      font-family: var(--mincho);
-      font-size: clamp(22px, 2.7vw, 42px);
-      line-height: 1.5;
-    }
-
-    .framework__result em {
-      color: var(--red);
-      font-style: normal;
-    }
-
-    .menu {
-      min-height: 145svh;
-      display: grid;
-      grid-template-columns: 58% 42%;
-      background: #090909;
-    }
-
-    .menu__copy {
-      padding: 14vh 4vw 10vh;
-    }
-
-    .menu__copy h2 {
-      font-family: var(--serif);
-      font-size: clamp(82px, 13vw, 205px);
-      font-weight: 400;
-      line-height: .7;
-    }
-
-    .menu-list {
-      margin-top: 9vh;
-      border-top: 1px solid var(--rule-light);
-    }
-
-    .menu-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 4vw;
-      align-items: center;
-      padding: 2.8vh 0;
-      border-bottom: 1px solid var(--rule-light);
-    }
-
-    .menu-row h3 {
-      margin: 0;
-      font-family: var(--mincho);
-      font-size: clamp(18px, 2vw, 31px);
-      font-weight: 500;
-    }
-
-    .menu-row p {
-      margin: 4px 0 0;
-      color: rgba(255,255,255,.65);
-      font-size: 9px;
-      line-height: 1.5;
-      letter-spacing: .08em;
-    }
-
-    .menu-row strong {
-      color: var(--acid);
-      font-family: var(--serif);
-      font-size: clamp(27px, 3.1vw, 48px);
-      font-weight: 400;
-      white-space: nowrap;
-      animation: price-drift 3.5s ease-in-out infinite alternate;
-    }
-
-    .menu-row:nth-child(even) strong { animation-delay: -1.7s; }
-
-    @keyframes price-drift {
-      to { transform: translateX(-9px); }
-    }
-
-    .menu__media {
-      position: relative;
-      overflow: hidden;
-      border-left: 1px solid var(--rule-light);
-    }
-
-    .menu__media video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .menu__media::after {
-      content: "CONSULTATION / PRODUCTION / EDUCATION";
-      position: absolute;
-      right: 22px;
-      bottom: 23px;
-      padding-top: 8px;
-      border-top: 1px solid var(--white);
-      font-size: 8px;
-      letter-spacing: .18em;
-    }
-
-    .contact {
-      min-height: 110svh;
-      display: grid;
-      place-items: center;
-      padding: 14vh 5vw 10vh;
-    }
-
-    .contact__video,
-    .contact__veil {
-      position: absolute;
-      inset: 0;
-    }
-
-    .contact__video {
-      z-index: -3;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .contact__veil {
-      z-index: -2;
-      background: rgba(0,0,0,.64);
-    }
-
-    .contact__inner {
-      position: relative;
-      z-index: 3;
-      width: min(1120px, 90vw);
-    }
-
-    .contact h2 {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(92px, 19vw, 290px);
-      font-weight: 400;
-      line-height: .65;
-      letter-spacing: -.07em;
-      animation: contact-drift 5s ease-in-out infinite alternate;
-    }
-
-    @keyframes contact-drift {
-      to { transform: translateX(3vw); letter-spacing: -.04em; }
-    }
-
-    .contact__details {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7vw;
-      margin-top: 10vh;
-      padding-top: 3vh;
-      border-top: 1px solid var(--white);
-    }
-
-    .contact__details > a,
-    .contact__handle {
-      display: block;
-      font-family: var(--mincho);
-      font-size: clamp(20px, 2.7vw, 42px);
-      line-height: 1.65;
-      text-decoration: none;
-    }
-
-    .contact__details > a > span,
-    .contact__handle > span {
-      display: block;
-      margin-bottom: 7px;
-      font-family: var(--sans);
-      font-size: 9px;
-      letter-spacing: .18em;
-    }
-
-    .social-icons {
-      display: flex;
-      gap: 10px;
-      margin-top: 2.2vh;
-    }
-
-    .social-icon {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: clamp(44px, 4.2vw, 62px);
-      aspect-ratio: 1;
-      overflow: hidden;
-      border: 1px solid var(--white);
-      color: var(--white);
-      background: rgba(0,0,0,.18);
-      text-decoration: none;
-      transition: color .25s ease, background .25s ease, transform .25s ease;
-    }
-
-    .social-icon:nth-child(2) { transform: translateY(5px); }
-    .social-icon:nth-child(3) { transform: translateY(-3px); }
-    .social-icon:nth-child(4) { transform: translateY(3px); }
-
-    .social-icon:hover,
-    .social-icon:focus-visible {
-      color: var(--ink);
-      background: var(--acid);
-      transform: translateY(-5px) rotate(-2deg);
-      outline: 0;
-    }
-
-    .social-icon--x {
-      font-family: var(--sans);
-      font-size: clamp(18px, 1.8vw, 27px);
-      font-weight: 500;
-    }
-
-    .icon-instagram {
-      position: relative;
-      width: 43%;
-      aspect-ratio: 1;
-      border: 1.5px solid currentColor;
-      border-radius: 28%;
-    }
-
-    .icon-instagram::before {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 38%;
-      aspect-ratio: 1;
-      border: 1.5px solid currentColor;
-      border-radius: 50%;
-      transform: translate(-50%,-50%);
-    }
-
-    .icon-instagram::after {
-      content: "";
-      position: absolute;
-      right: 15%;
-      top: 15%;
-      width: 10%;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .icon-youtube {
-      position: relative;
-      width: 54%;
-      height: 38%;
-      border: 1.5px solid currentColor;
-      border-radius: 28% / 42%;
-    }
-
-    .icon-youtube::after {
-      content: "";
-      position: absolute;
-      left: 52%;
-      top: 50%;
-      border-top: 5px solid transparent;
-      border-bottom: 5px solid transparent;
-      border-left: 8px solid currentColor;
-      transform: translate(-50%,-50%);
-    }
-
-    .icon-tiktok {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: 100%;
-      height: 100%;
-      font-family: var(--sans);
-      font-size: clamp(27px, 2.7vw, 40px);
-      font-weight: 700;
-      line-height: 1;
-    }
-
-    .icon-tiktok::before,
-    .icon-tiktok::after {
-      content: "♪";
-      position: absolute;
-      left: 50%;
-      top: 50%;
-    }
-
-    .icon-tiktok::before {
-      color: #25f4ee;
-      transform: translate(-56%,-46%);
-    }
-
-    .icon-tiktok::after {
-      color: #fe2c55;
-      transform: translate(-44%,-54%);
-    }
-
-    .icon-tiktok span {
-      position: relative;
-      z-index: 2;
-      margin: 0;
-      color: var(--white);
-      font: inherit;
-      letter-spacing: 0;
-    }
-
-    .social-icon:hover .icon-tiktok span,
-    .social-icon:focus-visible .icon-tiktok span {
-      color: var(--ink);
-    }
-
-    .contact__statement {
-      margin: 8vh 0 0;
-      color: var(--red);
-      font-family: var(--mincho);
-      font-size: clamp(30px, 4.8vw, 76px);
-      line-height: 1.3;
-      letter-spacing: -.04em;
-    }
-
-    body.film-open { overflow: hidden; }
-
-    .film-viewer {
-      box-sizing: border-box;
-      width: 100vw;
-      max-width: none;
-      height: 100dvh;
-      max-height: none;
-      margin: 0;
-      padding: 22px 26px 26px;
-      border: 0;
-      background: #050505;
-      color: var(--white);
-    }
-
-    .film-viewer[open] {
-      display: grid;
-      grid-template-rows: auto 1fr;
-      gap: 18px;
-    }
-
-    .film-viewer::backdrop { background: rgba(0,0,0,.94); }
-
-    .film-viewer__bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      min-height: 34px;
-      font-size: 10px;
-      letter-spacing: .19em;
-      text-transform: uppercase;
-    }
-
-    .film-viewer__close {
-      position: relative;
-      width: 34px;
-      height: 34px;
-      padding: 0;
-      border: 1px solid rgba(255,255,255,.6);
-      border-radius: 50%;
-      background: transparent;
-      color: inherit;
-      cursor: pointer;
-    }
-
-    .film-viewer__close::before,
-    .film-viewer__close::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 13px;
-      height: 1px;
-      background: currentColor;
-    }
-
-    .film-viewer__close::before { transform: translate(-50%, -50%) rotate(45deg); }
-    .film-viewer__close::after { transform: translate(-50%, -50%) rotate(-45deg); }
-
-    .film-viewer__stage {
-      display: grid;
-      min-height: 0;
-      place-items: center;
-    }
-
-    .film-viewer__player {
-      display: block;
-      width: min(94vw, 1500px);
-      height: min(82dvh, 844px);
-      background: #000;
-      object-fit: contain;
-    }
-
-    @media (max-width: 760px) {
-      .mini-nav { display: none; }
-      .chapter-nav { width: 56px; }
-      .page { min-height: 100svh; }
-      .running-head::before,
-      .running-head::after { width: 26px; }
-      .cover {
-        padding: 21vh 22px 9vh;
-        box-shadow: inset 0 0 0 10px rgba(255,255,255,.72);
-      }
-      .cover__video {
-        object-position: 14% center;
-        transform: scale(1.01);
-        animation-name: cover-breathe-mobile;
-      }
-      @keyframes cover-breathe-mobile {
-        to { transform: scale(1.045) translateX(1.2%); }
-      }
-      .cover__veil {
-        background:
-          linear-gradient(90deg, rgba(0,0,0,.34), rgba(0,0,0,.04) 74%),
-          linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.72));
-      }
-      .cover__masthead {
-        top: 12vh;
-        left: 12px;
-        right: 12px;
-        font-size: 23vw;
-        letter-spacing: -.14em;
-      }
-      .cover__copy { width: 86vw; }
-      .cover__copy h2 { font-size: 11.5vw; }
-      .fashion-feature { min-height: 112svh; }
-      .fashion-feature__link {
-        grid-template-columns: 1fr;
-        grid-template-rows: 42svh 1fr;
-      }
-      .fashion-feature__media {
-        grid-column: 1;
-        grid-row: 1;
-        border-left: 0;
-        border-bottom: 1px solid rgba(255,255,255,.34);
-      }
-      .fashion-feature__media video { object-position: center 38%; }
-      .fashion-feature__media-label { left: 12px; right: 12px; bottom: 12px; }
-      .fashion-feature__copy-area {
-        grid-column: 1;
-        grid-row: 2;
-        padding: 5.5vh 18px 7vh;
-      }
-      .fashion-feature__copy-area::before {
-        top: 12vh;
-        left: -28vw;
-        width: 88vw;
-        height: 7vh;
-      }
-      .fashion-feature__brand {
-        margin-top: 2.5vh;
-        font-size: 16vw;
-      }
-      .fashion-feature__headline-jp {
-        margin: 4vh 0;
-        font-size: 11.2vw;
-        line-height: .95;
-      }
-      .fashion-feature__season b { font-size: 7.6vw; }
-      .fashion-feature__season p { margin-bottom: 16px; }
-      .fashion-feature__cta {
-        width: 100%;
-        min-width: 0;
-        min-height: 64px;
-      }
-      .latest { padding: 14vh 10px 8vh; }
-      .latest__headline { grid-template-columns: 1fr; }
-      .latest__intro { width: 80vw; gap: 16px; }
-      .latest__more { min-height: 46px; }
-      .video-wall { grid-template-columns: 1fr 1fr; grid-auto-rows: 31vh; }
-      .reel-card:nth-child(n) { grid-column: auto; grid-row: auto; }
-      .reel-play {
-        width: 30px;
-        height: 30px;
-        margin-top: -11px;
-      }
-      .latest__claims { grid-template-columns: 1fr 1fr; }
-      .claim { min-height: 20vh; border-bottom: 1px solid var(--rule-light); }
-      .btc__content { padding: 14vh 22px 9vh; }
-      .btc__expansion { grid-template-columns: 1fr; }
-      .btc__expansion span {
-        padding: 1.8vh 8px;
-        border-right: 0;
-        border-bottom: 1px solid currentColor;
-        font-size: 7.2vw;
-      }
-      .btc__expansion span:last-child { border-bottom: 0; }
-      .btc-transform { height: 38svh; }
-      .btc-transform figcaption {
-        left: 6px;
-        bottom: 6px;
-        max-width: calc(100% - 12px);
-        padding: 4px 6px;
-        font-size: 6px;
-      }
-      .btc-transform__bridge {
-        padding: 8px 9px;
-        font-size: 6px;
-      }
-      .btc-grid { grid-template-columns: 1fr; }
-      .btc-card { min-height: 34vh; border-right: 0; border-bottom: 1px solid currentColor; }
-      .btc-card__letter { left: 8px; font-size: 34vw; }
-      .btc-card b { margin-left: 24vw; padding-top: 3vh; font-size: 6.4vw; }
-      .btc-card h3 { margin-top: 12vh; }
-      .fdc { grid-template-columns: 1fr; grid-template-rows: 45svh auto; }
-      .fdc__media { border-right: 0; border-bottom: 1px solid var(--rule-light); }
-      .fdc__copy { padding: 9vh 22px; }
-      .fdc__meaning { grid-template-columns: 1fr; }
-      .fdc__meaning span { border-right: 0; border-bottom: 1px solid var(--rule-light); }
-      .fdc__meaning span:last-child { border-bottom: 0; }
-      .seeing__video { position: relative; width: 100%; height: 46svh; }
-      .seeing__copy { margin-left: 0; padding: 9vh 22px; }
-      .seeing__copy h2.seeing__thesis { font-size: 10.7vw; }
-      .framework { grid-template-columns: 1fr; }
-      .framework__step { padding: 2.7vh 0; border-right: 0; border-bottom: 1px solid currentColor; }
-      .framework__step:last-child { border-bottom: 0; }
-      .menu { grid-template-columns: 1fr; }
-      .menu__copy { padding: 14vh 22px 9vh; }
-      .menu__media { height: 68svh; border-left: 0; border-top: 1px solid var(--rule-light); }
-      .menu-row { grid-template-columns: 1fr; gap: 12px; }
-      .contact { padding: 16vh 22px 10vh; }
-      .contact__details { grid-template-columns: 1fr; }
-      .contact h2 { font-size: 26vw; }
-      .social-icons { margin-top: 18px; }
-      .social-icon { width: 48px; }
-      .film-viewer { padding: 12px 12px 18px; }
-      .film-viewer[open] { gap: 10px; }
-      .film-viewer__player {
-        width: 100%;
-        height: calc(100dvh - 74px);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+  <meta name="twitter:site" content="@not_fukuda">
+  <meta name="twitter:title" content="福田京平｜14:06">
+  <meta name="twitter:image" content="https://notfukuda.com/edition/cover-share.jpg">
+  <link rel="icon" type="image/svg+xml" href="edition/asterisk.svg">
+  <link rel="preload" href="edition/cover.webp" as="image" fetchpriority="high" media="(min-width:761px)">
+  <link rel="stylesheet" href="issue.css">
+  <script defer src="issue.js"></script>
 </head>
-<body>
-
-<div class="grain" aria-hidden="true"></div>
-
-<aside class="site-ui" aria-label="サイトナビゲーション">
-  <a class="brand" href="#cover"><b>福田京平</b><span>AI FASHION EDITOR</span></a>
-  <div class="issue">ISSUE 01<br>2026 / TOKYO</div>
-  <div class="chapter-nav" aria-hidden="true">
-    <div class="chapter-nav__line"><i id="progressBar"></i></div>
-    <div class="chapter-nav__number"><span id="currentPage">01</span><span>08</span></div>
-  </div>
-  <nav class="mini-nav">
-    <a href="#latest">WORKS</a>
-    <a href="#btc">BTC</a>
-    <a href="#fdc">FDC</a>
-    <a href="#seeing">METHOD</a>
-    <a href="#fashion">FASHION</a>
-    <a href="#menu">MENU</a>
-    <a href="#contact">CONTACT</a>
-  </nav>
-</aside>
-
-<main>
-  <section class="page cover" id="cover" data-page="01">
-    <video class="cover__video" autoplay muted loop playsinline preload="auto" src="assets/typo_cover.mp4"></video>
-    <div class="cover__veil"></div>
-    <h1 class="cover__masthead" aria-label="福田京平"><span>福</span><span>田</span><span>京</span><span>平</span></h1>
-    <div class="cover__copy">
-      <div class="eyebrow">FUKUDA KYOHEI / EDITOR × CREATOR × BUILDER</div>
-      <h2>AI時代の<br>ファッション編集長</h2>
-    </div>
-    <div class="cover__scroll">SCROLL TO OPEN</div>
-    <div class="page-no">001</div>
-  </section>
-
-  <section class="page latest" id="latest" data-page="02">
-    <div class="running-head">SELECTED WORKS / VISUAL ARCHIVE</div>
-    <header class="latest__headline">
-      <h2>Selected<br>Reel</h2>
-      <div class="latest__intro">
-        <a class="latest__more" href="https://www.behance.net/gallery/234043473/AI-Video-Kyohei-Fukuda-Portfolio" target="_blank" rel="noreferrer">Other My Videos</a>
-        <p>私の作品の一部になります。目新しさではなく視覚的に残りそうなものを、Codexが選びました。</p>
-      </div>
-    </header>
-
-    <div class="video-wall" aria-label="代表動画作品">
-      <figure class="reel-card" role="button" tabindex="0" data-film-src="assets/full_zine.mp4" data-film-title="ZINE VIDEO" aria-label="ZINE VIDEOの全編を再生">
-        <video autoplay muted loop playsinline preload="metadata" src="assets/latest_zine.mp4"></video>
-        <figcaption><span>ZINE VIDEO</span><span class="reel-play" aria-hidden="true"></span></figcaption>
-      </figure>
-      <figure class="reel-card" role="button" tabindex="0" data-film-src="assets/full_waterflower.mp4" data-film-title="UNDERWATER FLOWERS" aria-label="UNDERWATER FLOWERSの全編を再生">
-        <video autoplay muted loop playsinline preload="metadata" src="assets/selected_waterflower.mp4"></video>
-        <figcaption><span>UNDERWATER FLOWERS</span><span class="reel-play" aria-hidden="true"></span></figcaption>
-      </figure>
-      <figure class="reel-card" role="button" tabindex="0" data-film-src="assets/full_kimono_skate.mp4" data-film-title="KIMONO SKATE" aria-label="KIMONO SKATEの全編を再生">
-        <video autoplay muted loop playsinline preload="metadata" src="assets/latest_kimono_skate.mp4"></video>
-        <figcaption><span>KIMONO SKATE</span><span class="reel-play" aria-hidden="true"></span></figcaption>
-      </figure>
-      <figure class="reel-card" role="button" tabindex="0" data-film-src="assets/full_swirl.mp4" data-film-title="SWIRLING LIGHT / NEON VORTEX" aria-label="SWIRLING LIGHT / NEON VORTEXの全編を再生">
-        <video autoplay muted loop playsinline preload="metadata" src="assets/selected_swirl.mp4"></video>
-        <figcaption><span>SWIRLING LIGHT / NEON VORTEX</span><span class="reel-play" aria-hidden="true"></span></figcaption>
-      </figure>
-      <figure class="reel-card" role="button" tabindex="0" data-film-src="assets/full_oiran_rap.mp4" data-film-title="OIRAN RAP" aria-label="OIRAN RAPの全編を再生">
-        <video autoplay muted loop playsinline preload="metadata" src="assets/latest_oiran_rap.mp4"></video>
-        <figcaption><span>OIRAN RAP</span><span class="reel-play" aria-hidden="true"></span></figcaption>
-      </figure>
-      <figure class="reel-card" role="button" tabindex="0" data-film-src="assets/full_shadow.mp4" data-film-title="SHADOW / DOUBLE EXPOSURE" aria-label="SHADOW / DOUBLE EXPOSUREの全編を再生">
-        <video autoplay muted loop playsinline preload="metadata" src="assets/selected_shadow.mp4"></video>
-        <figcaption><span>SHADOW / DOUBLE EXPOSURE</span><span class="reel-play" aria-hidden="true"></span></figcaption>
-      </figure>
-      <figure class="reel-card" role="button" tabindex="0" data-film-src="assets/full_impulse.mp4" data-film-title="IMPULSE / FLOWER EXPLOSION" aria-label="IMPULSE / FLOWER EXPLOSIONの全編を再生">
-        <video autoplay muted loop playsinline preload="metadata" src="assets/selected_impulse.mp4"></video>
-        <figcaption><span>IMPULSE / FLOWER EXPLOSION</span><span class="reel-play" aria-hidden="true"></span></figcaption>
-      </figure>
-      <figure class="reel-card" role="button" tabindex="0" data-film-src="assets/full_osharenger.mp4" data-film-title="10 RANGERS" aria-label="10 RANGERSの全編を再生">
-        <video autoplay muted loop playsinline preload="metadata" src="assets/latest_osharenger.mp4"></video>
-        <figcaption><span>10 RANGERS</span><span class="reel-play" aria-hidden="true"></span></figcaption>
-      </figure>
-    </div>
-
-    <div class="latest__claims">
-      <article class="claim"><b>01</b><p>私は、AI時代の<br>ファッション編集長です。</p></article>
-      <article class="claim"><b>EXPO</b><p>大阪・関西万博の<br>巨大スクリーンで動画が流れました。</p></article>
-      <article class="claim"><b>LECTURE</b><p>前橋工科大学、MIRAICHIで<br>登壇しました。他にも<br>有名フォトグラファーに<br>マンツーマンレクチャーを実施。</p></article>
-      <article class="claim"><b>8+</b><p>現在、CPP<br>8個以上。</p></article>
-    </div>
-    <div class="page-no">002–003</div>
-  </section>
-
-  <section class="page page--paper btc" id="btc" data-page="03">
-    <div class="running-head">BUSINESS × TECHNOLOGY × CREATIVE</div>
-    <div class="btc__content">
-      <div class="eyebrow">THREE CAPITALS / ONE PERSON</div>
-      <h2>私は、数少ない<br><em>BTC人材</em>です。</h2>
-      <div class="btc__expansion" aria-label="BTCの意味">
-        <span><strong>B</strong>usiness</span>
-        <span><strong>T</strong>echnology</span>
-        <span><strong>C</strong>reative</span>
-      </div>
-      <div class="btc-transform" aria-label="クリエイティブ映像とモーション解析の比較">
-        <figure>
-          <video id="btcCreative" autoplay muted loop playsinline preload="auto" src="assets/btc_cyber_sync.mp4"></video>
-          <figcaption>CREATIVE / CYBER FASHION</figcaption>
-        </figure>
-        <figure>
-          <video id="btcTechnology" autoplay muted loop playsinline preload="auto" src="assets/btc_bodykun_camera_front.mp4"></video>
-          <figcaption>TECHNOLOGY / MOTION DATA</figcaption>
-        </figure>
-        <div class="btc-transform__bridge">CREATIVE × TECHNOLOGY</div>
-      </div>
-      <div class="btc-grid">
-        <article class="btc-card">
-          <span class="btc-card__letter" aria-hidden="true">B</span>
-          <b>BUSINESS</b>
-          <h3>雑誌JELLY<br>編集長5年</h3>
-          <p>女性ファッション誌「JELLY」の編集長を5年。雑誌氷河期に年間2億円の売上を達成。組織、企画、コスト、売上、読者、制作現場をつなぐ力があります。</p>
-        </article>
-        <article class="btc-card">
-          <span class="btc-card__letter" aria-hidden="true">T</span>
-          <b>TECHNOLOGY</b>
-          <h3>つくるだけでなく<br>動く形に実装</h3>
-          <p>「編集長の目」「動画アクション」アプリをGitHubで公開中。AIとコードを、使える道具にします。</p>
-        </article>
-        <article class="btc-card">
-          <span class="btc-card__letter" aria-hidden="true">C</span>
-          <b>CREATIVE</b>
-          <h3>AI動画作品が<br>大阪万博で放映</h3>
-          <p>ファッション誌編集者20年の腕、編集長の眼と、生成AIを組み合わせて、エディトリアル・ファッションの画像と動画を制作しています。</p>
-        </article>
-      </div>
-    </div>
-    <div class="page-no">004–005</div>
-  </section>
-
-  <section class="page fdc" id="fdc" data-page="04">
-    <div class="fdc__media">
-      <video autoplay muted loop playsinline preload="metadata" src="assets/fdc_thegirl.mp4"></video>
-    </div>
-    <div class="fdc__copy">
-      <div class="running-head">FORWARD DEPLOYED CREATOR</div>
-      <div class="eyebrow">THE CREATIVE VERSION OF FDE</div>
-      <h2><span class="fdc-mark">FDC</span><small>Forward Deployed Creator</small></h2>
-      <p class="fdc__origin">
-        アメリカでは、顧客の現場に入り技術を実装する<br>
-        <b>FDE = Forward Deployed Engineer</b><br>
-        が広がっています。<br>
-        その<strong>クリエイティブ版</strong>を、私がやります。
-      </p>
-      <p class="fdc__definition">
-        <b>FDCを日本語で言うと</b><br>
-        顧客の業務現場に深く入り、クリエイティブの技術を顧客ごとの仕事に合わせて組み替え、実際に使い続けられる状態まで実装・運用・定着させる人です。
-      </p>
-      <div class="fdc__meaning" aria-label="FDCの仕事">
-        <span>現場に<br>深く入る</span>
-        <span>顧客仕様に<br>組み替える</span>
-        <span>使える形まで<br>定着させる</span>
-      </div>
-      <p class="fdc__not">日本初の、<span>FDC事業者</span>です。</p>
-      <p class="fdc__not">「コンサル」とは、<br><span>全く別業種</span>です。</p>
-      <p class="fdc__not">私レベルのクリエイティブを、<br>貴社で内製化できます。</p>
-    </div>
-    <div class="page-no">006–007</div>
-  </section>
-
-  <section class="page page--paper seeing" id="seeing" data-page="05">
-    <video class="seeing__video" autoplay muted loop playsinline preload="metadata" src="assets/seeing_hitofude.mp4"></video>
-    <div class="running-head">THE ENGINEERING OF EXPRESSION</div>
-    <div class="seeing__copy">
-      <div class="eyebrow">FUKUDA'S FRAMEWORK THEORY</div>
-      <h2 class="seeing__thesis">アイデアとは、<br><em>10割</em>のフレームワークを見て、<br><em>1割か2割</em>ハズす。</h2>
-      <p class="seeing__lead">つくることのほとんどは、<br>見ることです。</p>
-      <p class="seeing__principle">クリエイティブとは、フレームワークの理解が全て。</p>
-      <div class="framework" aria-label="福田京平のフレームワーク理論">
-        <article class="framework__step">
-          <b>10/10</b>
-          <h3>まず、全部見る。</h3>
-          <p>そのテーマの定石、構図、光、色、時代性、動き。参考例を集めるのではなく、何がその表現を成立させているかを「文法」として理解します。</p>
-        </article>
-        <article class="framework__step">
-          <b>8–9/10</b>
-          <h3>使うべき部分は、<br>残す。</h3>
-          <p>フレームワークの大部分に従うから、見る人は瞬時に意味を読めます。新しさの前に、ファッションとして成立する土台を守ります。</p>
-        </article>
-        <article class="framework__step">
-          <b>1–2/10</b>
-          <h3>どこをハズすか、選ぶ。</h3>
-          <p>外から奇抜さを足すのではなく、理解した規則の中から一つか二つだけ破る。テーマ、設定、切り口などを選択的にズラし、新しい意味を生みます。</p>
-        </article>
-      </div>
-      <p class="framework__result">着地は、<em>「0.5歩先の普通」</em>。<br>新しくて、オシャレ。その判断までを<br>仕組み化しています。</p>
-    </div>
-    <div class="page-no">008–009</div>
-  </section>
-
-  <section class="page fashion-feature" id="fashion" data-page="06">
-    <a class="fashion-feature__link" href="/notfukuda-fashion/" aria-label="架空のファッションブランド notfukuda のホームページを見る">
-      <div class="running-head">FICTIONAL FASHION LABEL / SPECIAL FEATURE</div>
-      <div class="fashion-feature__copy-area">
-        <p class="fashion-feature__kicker">A NEW PROJECT BY KYOHEI FUKUDA</p>
-        <p class="fashion-feature__brand"><em>not</em>fukuda®</p>
-        <h2 class="fashion-feature__headline-jp"><span>架空の</span><br>ファッション<br>ブランドのHP</h2>
-        <div class="fashion-feature__season">
-          <b>PRIVATE HOURS.</b>
-          <p>着飾るのは、予定のためだけじゃない。<br>自分の時間に、着たい服を。</p>
-          <span class="fashion-feature__cta">ブランドHPを見る <b aria-hidden="true">↗</b></span>
-        </div>
-      </div>
-      <div class="fashion-feature__media">
-        <video autoplay muted loop playsinline preload="metadata" poster="assets/fashion-private-hours.webp">
-          <source media="(max-width: 760px)" src="assets/fashion-private-hours-640.mp4" type="video/mp4">
-          <source src="assets/fashion-private-hours.mp4" type="video/mp4">
-        </video>
-        <span class="fashion-feature__media-label"><span>2026 A/W COLLECTION</span><span>OFF STANDARD</span></span>
-      </div>
+<body data-current="cover">
+  <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="arrow" viewBox="0 0 40 18"><path d="M0 9h38m-9-8 9 8-9 8" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="external" viewBox="0 0 20 20"><path d="M3 17 17 3M3 3h14v14" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+      <symbol id="triangle" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2.5 18 10 5 17.5z"/></symbol>
+    </defs>
+  </svg>
+  <header class="masthead">
+    <a class="cover-portrait" href="#onair" aria-label="福田京平の出演と編集のページへ">
+      <img src="edition/kyohei.webp" width="48" height="48" alt="福田京平">
     </a>
-    <div class="page-no">010–011</div>
-  </section>
+    <a class="identity" href="#cover" aria-label="福田京平　表紙へ">
+      <span class="kanji">福田京平</span><span class="signature">KYOHEI FUKUDA</span>
+      <span class="identity-info"><b>14:06</b><span>AI時代のファッション編集長</span></span>
+    </a>
+    <nav class="nav" aria-label="サイトナビゲーション">
+      <a href="#latest">Films</a>
+      <a href="#editor">Story</a>
+      <a href="#awards">Awards</a>
+      <a href="#fdc">FDC</a>
+      <a href="#contact">Contact</a>
+      <button class="hamburger" aria-label="目次を開く" aria-haspopup="dialog" aria-controls="contents"><i></i><i></i></button>
+    </nav>
+  </header>
 
-  <section class="page menu" id="menu" data-page="07">
-    <div class="running-head">SERVICES / MENU</div>
-    <div class="menu__copy">
-      <div class="eyebrow">WORK WITH FUKUDA KYOHEI</div>
-      <h2>Menu</h2>
-      <div class="menu-list">
-        <article class="menu-row">
-          <div><h3>案件単位</h3><p>AIビジュアル・動画制作</p></div>
-          <strong>¥50,000〜</strong>
-        </article>
-        <article class="menu-row">
-          <div><h3>FDC</h3><p>クリエイティブの内製化</p></div>
-          <strong>¥200,000〜</strong>
-        </article>
-        <article class="menu-row">
-          <div><h3>個人レクチャー</h3><p>1 hour / online</p></div>
-          <strong>¥50,000〜</strong>
-        </article>
-        <article class="menu-row">
-          <div><h3>教材の配布</h3><p>希望次第でアフターケアあり</p></div>
-          <strong>¥50,000〜</strong>
-        </article>
-        <article class="menu-row">
-          <div><h3>AIファッションモデル</h3><p>作成・運用</p></div>
-          <strong>¥100,000〜</strong>
-        </article>
-      </div>
-      <p class="eyebrow" style="margin-top:4vh">ALL PRICES ARE NEGOTIABLE / 応相談</p>
-    </div>
-    <div class="menu__media">
-      <video autoplay muted loop playsinline preload="metadata" src="assets/menu_modest.mp4"></video>
-    </div>
-    <div class="page-no">012–013</div>
-  </section>
-
-  <section class="page contact" id="contact" data-page="08">
-    <video class="contact__video" autoplay muted loop playsinline preload="metadata" src="assets/contact_oiran.mp4"></video>
-    <div class="contact__veil"></div>
-    <div class="running-head">COLOPHON / CONTACT</div>
-    <div class="contact__inner">
-      <h2>Contact</h2>
-      <div class="contact__details">
-        <div class="contact__social">
-          <a class="contact__handle" href="https://x.com/not_fukuda" target="_blank" rel="noreferrer"><span>ALL SNS</span>@not_fukuda</a>
-          <nav class="social-icons" aria-label="SNS links">
-            <a class="social-icon social-icon--x" href="https://x.com/not_fukuda" target="_blank" rel="noreferrer" aria-label="X">
-              <span aria-hidden="true">X</span>
-            </a>
-            <a class="social-icon" href="https://www.instagram.com/not_fukuda/" target="_blank" rel="noreferrer" aria-label="Instagram">
-              <span class="icon-instagram" aria-hidden="true"></span>
-            </a>
-            <a class="social-icon" href="https://www.youtube.com/@not_fukuda" target="_blank" rel="noreferrer" aria-label="YouTube">
-              <span class="icon-youtube" aria-hidden="true"></span>
-            </a>
-            <a class="social-icon" href="https://www.tiktok.com/@not_fukuda" target="_blank" rel="noreferrer" aria-label="TikTok">
-              <span class="icon-tiktok" aria-hidden="true"><span>♪</span></span>
-            </a>
-          </nav>
+  <main id="issue">
+    <section class="page cover" id="cover" data-name="Prologue" data-jp="福田京平" data-img="cover" aria-labelledby="cover-title">
+      <div class="spread">
+        <div class="opening-film">
+          <div class="runway">
+            <video class="loop" poster="edition/cover.webp" data-loop="cover" preload="none" muted loop playsinline disablepictureinpicture aria-hidden="true"></video>
+          </div>
+          <button class="cover-hit" data-play="typo" tabindex="-1" aria-label="Typo Chicを再生"></button>
         </div>
-        <a href="mailto:fukuda@notfukuda.com"><span>EMAIL</span>fukuda@notfukuda.com</a>
+        <div class="type-trail" aria-hidden="true"></div>
+        <h1 id="cover-title" class="nameplate" aria-label="福田京平">
+          <a href="#editor" aria-label="福　雑誌編集長の頃"><span>福</span><small data-label="編集長">01　雑誌編集長</small></a>
+          <a href="#btc" aria-label="田　編集とAIが結びついた"><span>田</span><small data-label="編集とAI">02　編集とAI</small></a>
+          <a href="#previs" aria-label="京　自分プリビズ"><span>京</span><small data-label="自分プリビズ">03　自分プリビズ</small></a>
+          <a href="#1406" aria-label="平　AIと出会った日"><span>平</span><small data-label="AIとの出会い">14:06　AIとの出会い</small></a>
+        </h1>
+        <div class="opening-copy">
+          <a href="#latest">
+            <p>記号を着せたら<br>大阪万博で上映されました</p>
+            <span><i></i>AIでつくった映像を見る <svg><use href="#arrow"/></svg></span>
+          </a>
+        </div>
+        <a class="cover-watch" href="edition/cinema/typo.mp4" data-play="typo" aria-label="表紙作品 Typo Chic 本編を再生　1分14秒">
+          <i><svg><use href="#triangle"/></svg></i>
+          <span><b>Typo Chic</b><small>本編を観る　/　01:14</small></span>
+        </a>
       </div>
-      <p class="contact__statement">表現ではなく表現工学が、<br>私の仕事です。</p>
+    </section>
+
+    <section class="page works" id="latest" data-name="Selected films" data-jp="AI映像作品" data-img="films" aria-labelledby="works-title">
+      <div class="spread">
+        <div class="works-inner">
+          <div class="work-head">
+            <h2 id="works-title" class="english">Selected <em>AI Films</em></h2>
+            <div class="modes" role="group" aria-label="作品の切り替え">
+              <button type="button" data-shelf="recent" aria-controls="films" aria-pressed="true">Picks</button>
+              <button type="button" data-shelf="collection" aria-controls="films" aria-pressed="false">Fashion</button>
+              <button type="button" data-shelf="vertical" aria-controls="films" aria-pressed="false">Vertical</button>
+              <button type="button" data-shelf="stories" aria-controls="films" aria-pressed="false">Stories</button>
+              <button type="button" data-shelf="cinema" aria-controls="films" aria-pressed="false">Cinema</button>
+              <button type="button" data-shelf="motion" aria-controls="films" aria-pressed="false">Motion</button>
+              <button type="button" data-shelf="archive" aria-controls="films" aria-pressed="false">Archive</button>
+            </div>
+          </div>
+          <div id="films" class="film-grid" aria-label="映像作品一覧"></div>
+          <div class="work-foot">
+            <span class="label" id="filmCount" aria-live="polite"></span><div class="features"><a class="next-story" href="#editor"><span>Next</span>私の話を、少し。<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+            <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://www.behance.net/gallery/234043473/AI-Video-Kyohei-Fukuda-Portfolio">Behance <svg><use href="#external"/></svg></a>
+          </div>
+          <noscript><p><a href="https://www.behance.net/gallery/234043473/AI-Video-Kyohei-Fukuda-Portfolio">映像作品をBehanceで見る</a></p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="page chapter editor" id="editor" data-name="The editor" data-jp="『JELLY』編集長" data-img="editor" aria-labelledby="editor-title">
+      <div class="spread">
+        <div class="narrator">
+          <div class="running"><em>01</em> FASHION EDITOR <i></i> KYOHEI FUKUDA</div>
+          <h2 id="editor-title"><span>女性ファッション誌で<b>20</b>年。</span><span>うち<b>5</b>年は『<i>JELLY</i>』の編集長。</span></h2>
+          <p>表紙の写真が上がってくると、どこに文字を置こうかと考えました。顔にはかけたくない。服も見せたい。で、今度の表紙では、とうとう文字を着せてしまいました。</p>
+          <p>2017年、『JELLY』の発行部数は28万部。EMODAと組んだコスメの付録は14回。GUとの別冊は3冊、各6万5千部。</p>
+          <p class="breaking-point">当時の無茶な昼も夜もない、編集長の働き方で。<br>身体を壊しました。</p>
+          <p>2021年5月、私は編集の仕事を辞めました。</p>
+          <a href="#btc" class="turn-story">でも、編集の癖は残っていました。<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="pressroom" aria-label="いまの作品で、当時をめくる" role="group">
+          <div class="booklet" id="motion-book" role="group" aria-label="福田京平の作品を使った動く表紙">
+            <button class="leaf" type="button" data-film-key="sept" data-cut="top" style="--mast: #ffffff" aria-label="JELLY　2017年の発行部数、28万部。次の表紙をめくる">
+              <video class="loop" data-loop="issue-sept" poster="edition/issue-sept.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="leaf-head">FUKUDA</span><small class="leaf-vol">VOL. 01</small>
+              <span class="leaf-num">28<span>万部</span></span>
+              <span class="leaf-brief">JELLY　2017年の発行部数</span>
+            </button>
+            <button class="leaf" type="button" data-film-key="backstage" data-cut="top" style="--mast: #ffffff" aria-label="EMODAとつくったコスメ付録、14回。次の表紙をめくる" aria-hidden="true" tabindex="-1">
+              <video class="loop" data-loop="issue-backstage" poster="edition/issue-backstage.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="leaf-head">FUKUDA</span><small class="leaf-vol">VOL. 02</small>
+              <span class="leaf-num">14<span>回</span></span>
+              <span class="leaf-brief">EMODAとつくったコスメ付録</span>
+            </button>
+            <button class="leaf" type="button" data-film-key="shadow" data-cut="side" style="--mast: #0a0a0a" aria-label="GU × JELLY 別冊　各6万5千部、3冊。次の表紙をめくる" aria-hidden="true" tabindex="-1">
+              <video class="loop" data-loop="issue-shadow" poster="edition/issue-shadow.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="leaf-head">FUKUDA</span><small class="leaf-vol">VOL. 03</small>
+              <span class="leaf-num">3<span>冊</span></span>
+              <span class="leaf-brief">GU × JELLY 別冊　各6万5千部</span>
+            </button>
+            <button class="leaf" type="button" data-film-key="blink" data-cut="top" style="--mast: #0a0a0a" aria-label="付録のInstagram企画　最多投稿数、1,083件。次の表紙をめくる" aria-hidden="true" tabindex="-1">
+              <video class="loop" data-loop="issue-blink" poster="edition/issue-blink.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="leaf-head">FUKUDA</span><small class="leaf-vol">VOL. 04</small>
+              <span class="leaf-num">1,083<span>件</span></span>
+              <span class="leaf-brief">付録のInstagram企画　最多投稿数</span>
+            </button>
+            <button class="leaf" type="button" data-film-key="pantone" data-cut="side" style="--mast: #0a0a0a" aria-label="創刊10周年、渋谷109でコラボ、10ブランド。次の表紙をめくる" aria-hidden="true" tabindex="-1">
+              <video class="loop" data-loop="issue-pantone" poster="edition/issue-pantone.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="leaf-head">FUKUDA</span><small class="leaf-vol">VOL. 05</small>
+              <span class="leaf-num">10<span>ブランド</span></span>
+              <span class="leaf-brief">創刊10周年、渋谷109でコラボ</span>
+            </button>
+            <button class="leaf" type="button" data-film-key="smoke" data-cut="top" style="--mast: #0a0a0a" aria-label="付録号で何度も記録した実売率、8割超。次の表紙をめくる" aria-hidden="true" tabindex="-1">
+              <video class="loop" data-loop="issue-smoke" poster="edition/issue-smoke.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="leaf-head">FUKUDA</span><small class="leaf-vol">VOL. 06</small>
+              <span class="leaf-num">8<span>割超</span></span>
+              <span class="leaf-brief">付録号で何度も記録した実売率</span>
+            </button>
+          </div>
+          <div class="binding">
+            <div class="page-keys">
+              <button type="button" class="prev-leaf" aria-label="前の表紙へ" aria-controls="motion-book"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+              <button class="turn-leaf" type="button" aria-label="いまの作品で、当時をめくる。次の表紙へ" aria-controls="motion-book"><span>いまの作品で、当時をめくる</span><b>01 / 06</b><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            </div>
+            <div class="byline">
+              <a class="cover-feature" href="edition/cinema/sept.mp4" data-play="sept" aria-label="September Issue 本編を再生">
+                <svg aria-hidden="true"><use href="#triangle"/></svg><em lang="en">September Issue</em><span>00:30</span>
+              </a>
+              <button type="button" class="leaf-auto" aria-label="表紙の自動めくり" aria-controls="motion-book" aria-pressed="true" title="自動めくりを止める"><span>AUTO</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page bio" id="btc" data-name="The connection" data-jp="編集とAIが結びついた" data-img="backstage" aria-labelledby="bio-title">
+      <div class="spread">
+        <div class="bio-inner">
+          <div class="bio-intro">
+            <div class="running"><em>02</em> FROM PRINT <i></i> TO FILM</div>
+            <h2 id="bio-title">ファッション誌での20年が、<br>たまたま、<i>AI</i>と結びついた<span>。</span></h2>
+            <p class="rough-copy">「上から撮ったりもアリ」「床に座っても良い？」</p>
+            <p>昔、『JELLY』の表紙を撮る前に、私がラフに書き込んだ言葉です。Veo 2で動画をつくるようになって、気づきました。私、プロンプトをずっと書いてたんです。「ラフ」という名前で。</p>
+            <p>編集長の頃は、一冊の台割を組み、誰にどのページを頼むかを決め、最後に責了印を押す。動画制作ツールの「神威」で、どのカットをどのAIに任せるか考え、一本通して見て、これでいこうと決める。これも、やってた。</p>
+          </div>
+          <figure class="process">
+            <a class="street-film" data-play="backstage" href="edition/cinema/backstage.mp4" aria-label="Double Take　Kling 4.5 Previewのコマ送り映像　本編を再生 45秒">
+              <video class="loop" data-loop="backstage" poster="edition/backstage.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span><svg aria-hidden="true"><use href="#triangle"/></svg> 00:45</span>
+            </a>
+            <figcaption><i>Double Take</i><span><small>コマ送り</small> Kling 4.5 Preview</span></figcaption>
+          </figure>
+          <dl class="credits">
+            <div><dt>Film</dt><dd>文字でつくったドレスを、モデルに着せて歩かせる。<span class="film-spelling">『Typo Chic』</span>は大阪・関西万博の大きなスクリーンで上映されました。<div class="bio-links"><a href="#awards">受賞・上映歴 ↗</a></div></dd></div>
+            <div><dt>AI Creator</dt><dd>今は、AIでつくったもので生活するようになりました。広告、ファッションフィルム、短編アニメ。制作の道具も自分でつくります。<div class="bio-links"><a href="#previs">自分プリビズ ↗</a><a href="#seeing">表現工学 ↗</a></div></dd></div>
+            <div><dt>Talk</dt><dd>前橋工科大学やMIRAICHIで、自分がどうつくっているのかを話す機会もいただきました。人前で話すのも、私の仕事のひとつです。<div class="bio-links"><a href="#onair">出演の記録 ↗</a><a href="#cpp">CPP ↗</a></div></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="page performer" id="previs" data-name="Self Previs" data-jp="出役と自分プリビズ" data-img="pair-tea" aria-labelledby="previs-title">
+      <div class="spread">
+        <div class="performer-copy">
+          <div class="performer-intro">
+            <div class="running"><em>03</em> SELF PREVIS <i></i> KYOHEI FUKUDA</div>
+            <h2 id="previs-title">出役もできるので。<br><em>自分プリビズ</em>でも<br>動画生成しています。</h2>
+            <p id="pair-cue" aria-live="polite" aria-atomic="true">エッグタルトをかじる。何回か、もぐもぐする。ストローをくわえて、こっちを見る。</p>
+            <p>この「間」をいちいち書くより、私がやったほうが早い。自分で演じて、iPhoneで撮って、AIに渡す。私が、動く絵コンテ（プリビズ）です。</p>
+          </div>
+          <div class="takes" role="group" aria-label="見比べる作品を選ぶ">
+            <button type="button" data-episode="tea" aria-controls="pair-stage" aria-pressed="true">
+              <img src="edition/tea.webp" loading="lazy" alt=""><i lang="en">A Date at Gong cha</i>
+            </button>
+            <button type="button" data-episode="skyline" aria-controls="pair-stage" aria-pressed="false">
+              <img src="edition/skyline.webp" loading="lazy" alt=""><i lang="en">Skyline</i>
+            </button>
+            <button type="button" data-episode="watergun" aria-controls="pair-stage" aria-pressed="false">
+              <img src="edition/watergun.webp" loading="lazy" alt=""><i lang="en">Water Pistol</i>
+            </button>
+            <button type="button" data-episode="lime" aria-controls="pair-stage" aria-pressed="false">
+              <img src="edition/lime.webp" loading="lazy" alt=""><i lang="en">Lime Sour</i>
+            </button>
+          </div>
+          <a class="sabre" href="https://x.com/not_fukuda/status/2096981993049534641" target="_blank" rel="noopener noreferrer">サーベルを振った回も、Xで見る <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+        <figure class="pair-view" id="pair-stage" data-layout="side">
+          <div class="pair-window">
+            <div class="pair-frame">
+              <video id="pair" class="loop" data-loop="pair-tea" poster="edition/pair-tea.webp" muted loop playsinline preload="none" aria-label="左は福田京平の演技、右はAI版。A Date at Gong cha"></video>
+              <span aria-hidden="true">福田京平</span><span aria-hidden="true">AI</span>
+            </div>
+          </div>
+          <div class="pair-controls">
+            <button type="button" id="pair-toggle" aria-controls="pair" aria-label="比較映像を再生"></button>
+            <input id="pair-time" type="range" min="0" max="10" step="0.041667" value="0" aria-label="比較映像の再生位置" aria-controls="pair">
+            <span id="pair-length">00:10</span>
+            <a href="edition/cinema/tea.mp4" data-play="tea" aria-label="A Date at Gong cha 本編を再生"><svg aria-hidden="true"><use href="#triangle"/></svg>本編を見る</a>
+            <a class="pair-post" href="https://x.com/not_fukuda/status/2098060690321993803" target="_blank" rel="noopener noreferrer" aria-label="A Date at Gong cha のX投稿を見る">X<svg aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="page fashion" id="fashion" data-name="Fashion" data-jp="架空のブランドのHP" data-img="brand" aria-labelledby="brand-title">
+      <div class="spread">
+        <div class="brand-art">
+          <video class="loop" data-loop="brand" muted loop playsinline preload="none" poster="edition/brand.webp" aria-label="夕暮れの窓際に座るノボク"></video>
+        </div>
+        <div class="brand-body">
+          <div class="label kicker">04　notfukuda <i></i> A/W 2026</div>
+          <h2 id="brand-title">架空のファッション<br class="book-wide">ブランドの<br class="book-narrow"><i>HP</i>を<br class="book-wide">作りました。</h2>
+          <div class="brand-description">
+            <p class="brand-time">これは実在アパレルブランドでも<span><strong>1</strong>日で作れます</span></p>
+            <a class="text-link" href="https://notfukuda.com/notfukuda-fashion/" target="_blank" rel="noopener noreferrer">ブランドサイトを見る <svg><use href="#external"/></svg></a>
+          </div>
+        </div>
+        <div class="brand-run" aria-hidden="true"><span>notfukuda®　—　FASHION WEBSITE　—　AUTUMN / WINTER 2026　—　</span><span>notfukuda®　—　FASHION WEBSITE　—　AUTUMN / WINTER 2026　—　</span></div>
+      </div>
+    </section>
+
+    <section class="page ip" id="ip" data-name="AI Models" data-jp="AIのIP育成とInstagram" data-img="ip-nobok" aria-labelledby="ip-title">
+      <div class="spread">
+        <div class="ip-layout">
+          <div class="ip-head">
+            <div class="running"><em>05</em> INSTAGRAM <i></i> AI MODELS</div>
+            <h2 id="ip-title">AIのIPの育成の<br><em>自動化</em>もできます。</h2>
+            <p>ふたりのInstagramを、自動で更新しています。</p>
+          </div>
+          <figure class="ip-person ip-nobok">
+            <button class="ip-frame" type="button" aria-label="ノボクの次の作例を見る" data-frames="6">
+              <video class="loop" data-loop="ip-nobok" poster="edition/ip-nobok.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
+              <span class="ip-sign" aria-hidden="true">No Bok</span>
+              <span class="ip-count" aria-hidden="true"><b>01</b> / 06 <svg><use href="#arrow"/></svg></span>
+            </button>
+            <figcaption><a href="https://www.instagram.com/no___bok/" target="_blank" rel="noopener noreferrer" aria-label="ノボクのInstagram @no___bok を開く">
+              <svg class="ip-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r="1.3" fill="currentColor" stroke="none"/></svg>
+              <span>@no___bok</span> <svg class="ip-up" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M3 3h14v14"/></svg>
+            </a></figcaption>
+          </figure>
+          <figure class="ip-person ip-karen">
+            <button class="ip-frame" type="button" aria-label="野田カレンの次の作例を見る" data-frames="12">
+              <video class="loop" data-loop="ip-karen" poster="edition/ip-karen.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
+              <span class="ip-sign" aria-hidden="true">Karen Noda</span>
+              <span class="ip-count" aria-hidden="true"><b>01</b> / 12 <svg><use href="#arrow"/></svg></span>
+            </button>
+            <figcaption><a href="https://www.instagram.com/noda_karen/" target="_blank" rel="noopener noreferrer" aria-label="野田カレンのInstagram @noda_karen を開く">
+              <svg class="ip-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r="1.3" fill="currentColor" stroke="none"/></svg>
+              <span>@noda_karen</span> <svg class="ip-up" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M3 3h14v14"/></svg>
+            </a></figcaption>
+          </figure>
+          <div class="ip-story">
+            <div class="ip-model">
+              <h3>ノボク<small>品質重視</small></h3>
+              <p>起案、画像生成、検品を、別々のAIエージェントが担当。つくった本人には、OKを出させない。生成役を前後で挟む「サンドイッチ型」です。</p>
+            </div>
+            <div class="ip-model">
+              <h3>野田カレン<small>量産重視</small></h3>
+              <p>こちらは、ひとりのAIエージェントが企画から投稿までブンブン回す。平成ギャルのカレンで、量産に向いた仕組みを実装中です。</p>
+            </div>
+            <p class="ip-note">写真はInstagram用の作例です。タップで次の一枚へ。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page awards" id="awards" data-name="Awards" data-jp="受賞・選考・上映・制作実績" data-img="dress" aria-labelledby="awards-title">
+      <div class="spread">
+        <div class="honours">
+          <div class="prize-art">
+            <h2 class="english" id="awards-title"><em>Awards</em>.</h2>
+            <div class="proofs">
+              <a data-play="monster" href="edition/cinema/monster.mp4" aria-label="世界でいちばん静かなかいじゅう 本編を再生">
+                <video class="loop" data-loop="monster" muted loop playsinline preload="none" poster="edition/monster.webp" aria-hidden="true"></video>
+                <span><svg><use href="#triangle"/></svg>Monster Sole <small>00:45</small></span>
+              </a>
+              <a data-play="dress" href="edition/cinema/dress.mp4" aria-label="ドレスコード 本編を再生">
+                <video class="loop" data-loop="dress" muted loop playsinline preload="none" poster="edition/dress.webp" aria-hidden="true"></video>
+                <span><svg><use href="#triangle"/></svg>Dress Code <small>00:50</small></span>
+              </a>
+              <a data-play="naohisa" href="edition/cinema/naohisa.mp4" aria-label="福田尚久さんのイメージビデオ 本編を再生、1分3秒">
+                <video class="loop" data-loop="naohisa" muted loop playsinline preload="none" poster="edition/naohisa.webp" aria-hidden="true"></video>
+                <span><svg aria-hidden="true"><use href="#triangle"/></svg>Naohisa Fukuda<small>01:03</small></span>
+              </a>
+            </div>
+          </div>
+          <div class="prize-list">
+            <h3 class="label kicker">Awards <i></i> 受賞歴</h3>
+            <ul>
+              <li><div><b>SousakuAI HALLOWEEN CREATION CUP 2026</b><strong>優秀賞</strong></div>
+                <a href="edition/cinema/dress.mp4" data-play="dress"><svg><use href="#triangle"/></svg>『ドレスコード』</a>　動画「異世界からの挨拶」部門</li>
+              <li><div><b>AZ8 Creative Ad Challenge 2026</b><strong>優秀賞</strong></div>
+                <a href="edition/cinema/monster.mp4" data-play="monster"><svg><use href="#triangle"/></svg>『世界でいちばん静かなかいじゅう』</a></li>
+              <li><div><b>SousakuAI 1周年 衣装デザインコンテスト</b><strong>受賞</strong></div>『Chic_Umi』　Umiの新しい衣装をデザインしよう！</li>
+              <li><div><b>TapNow ハッカソン</b><strong>特別賞・ベストSNS賞</strong></div>チーム「福KICK」で参加</li>
+            </ul>
+            <h3 class="label kicker">Selections &amp; screenings <i></i> 選考・上映</h3>
+            <ul>
+              <li><div><b>ROBOT CARNIVAL 2026</b></div>
+                <a href="edition/cinema/green.mp4" data-play="green"><svg><use href="#triangle"/></svg>『あおで、あおう』</a>　ロング部門 ノミネート選考対象作品</li>
+              <li><div><b>くりえみAIフィルムコンテスト</b><strong>最終選考</strong></div>『記号を纏って』</li>
+              <li><div><b>大阪・関西万博</b><strong>上映</strong></div>
+                <a href="edition/cinema/typo.mp4" data-play="typo"><svg><use href="#triangle"/></svg>『Typo Chic』</a></li>
+            </ul>
+            <h3 class="label kicker">Selected work <i></i> 制作実績</h3>
+            <div class="credit-row">
+              <p class="film-credit"><span>Apple本社の元副社長、</span><span><b>福田尚久さん</b>のイメージビデオを制作</span></p>
+              <a data-play="naohisa" href="edition/cinema/naohisa.mp4" aria-label="福田尚久さんのイメージビデオ 本編を再生"><svg aria-hidden="true"><use href="#triangle"/></svg>本編を見る</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page cpp" id="cpp" data-name="CPP" data-jp="クリエイターパートナー" data-img="merry" aria-labelledby="cpp-title">
+      <div class="spread">
+        <div class="partner-copy">
+          <div class="label kicker">Creator Partner Program <i></i> 参加先より抜粋</div>
+          <p>「10枚の絵をつなげられる」と聞いて、私が思いついたのは、<wbr>回転木馬の上での早着替えでした。</p>
+        </div>
+        <div class="orbit" role="group" aria-label="制作した動画を選んで再生。横にドラッグで回転">
+          <h2 class="english" id="cpp-title">CPP</h2>
+          <a data-play="merry" href="edition/cinema/merry.mp4">
+            <video class="loop" data-loop="merry" poster="edition/merry.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
+            <span><svg aria-hidden="true"><use href="#triangle"/></svg>Kling<small>Merry-Go-Round</small></span>
+          </a>
+          <a data-play="coat" href="edition/cinema/coat.mp4">
+            <video class="loop" data-loop="coat" poster="edition/coat.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
+            <span><svg aria-hidden="true"><use href="#triangle"/></svg>Flova <em>PAST</em><small>Going-Out Clothes</small></span>
+          </a>
+          <a data-play="mismatch" href="edition/cinema/mismatch.mp4">
+            <video class="loop" data-loop="mismatch" poster="edition/mismatch.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
+            <span><svg aria-hidden="true"><use href="#triangle"/></svg>CapCut<small>A Perfect Mismatch</small></span>
+          </a>
+          <a data-play="sept" href="edition/cinema/sept.mp4">
+            <video class="loop" data-loop="sept" poster="edition/sept.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
+            <span><svg aria-hidden="true"><use href="#triangle"/></svg>TapNow<small>September Issue</small></span>
+          </a>
+          <a data-play="season" href="edition/cinema/season.mp4">
+            <video class="loop" data-loop="season" poster="edition/season.webp" muted playsinline loop preload="none" aria-hidden="true"></video>
+            <span><svg aria-hidden="true"><use href="#triangle"/></svg>Dreamina<small>Out of Season</small></span>
+          </a>
+        </div>
+        <div class="partners">
+          <div class="rotate-controls">
+            <button aria-label="作品を左に回す"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span class="label">Drag to spin</span>
+            <button aria-label="作品を右に回す"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <dl class="cpp-roster" aria-label="CPPの参加先から一部を紹介">
+            <div class="current-programs"><dt>現在の参加先</dt><dd><span>SousakuAI</span><span>CapCut</span><span>Dreamina</span><span>Kling</span><span>TapNow</span><span>HiggsField</span><span>Ideogram</span></dd></div>
+            <div class="past-programs"><dt>過去の参加先</dt><dd><span>OiiOii</span><span>Flova</span><span>PolloAI</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="page darkroom" id="seeing" data-name="Photo Lab" data-jp="表現工学とカメラ開発" data-img="roll1-compact" aria-labelledby="look-title">
+      <div class="spread">
+        <div class="lab-copy">
+          <div class="running">DEVELOPMENT <i></i> iPhone APP</div>
+          <h2 id="look-title">この写りが好きで、<br>カメラをつくった。</h2>
+          <p>同じフィルムを入れても、一眼レフとコンパクトでは、空の青が違う。じゃあ、どれくらい違うんだろう。</p>
+          <p>一眼レフで<span>239枚</span>、コンパクトで<span>115枚</span>。自分で撮った<strong>354枚</strong>の色、粒の粗さ、四隅の暗さを比べて、iPhoneのカメラアプリ<span class="app-spelling">「photo_fukuda」</span>を開発しました。</p>
+          <p class="lab-thesis">好きな写りを、次も撮れるようにする。<br>私はこれを、<em>表現工学</em>と呼んでいます。</p>
+          <a class="turn-story" href="#fdc">この仕組みを、ブランドの現場へ。<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <figure class="lab-view" data-mode="compact">
+          <div class="lab-name"><span>photo<i>_</i>fukuda</span><small>COLOR TEST <b>01</b> / 03</small></div>
+          <div class="color-test" role="group" aria-label="アプリの色を比較">
+            <button type="button" data-look="compact" aria-pressed="true">コンパクト</button>
+            <button type="button" data-look="slr" aria-pressed="false">一眼レフ</button>
+          </div>
+          <button class="finder" type="button" aria-label="写真の色を切り替える">
+            <img loading="lazy" src="edition/roll1-compact.webp" alt="花の間に立つモデル。コンパクトの色">
+            <img loading="lazy" src="edition/roll1-slr.webp" alt="花の間に立つモデル。一眼レフの色" aria-hidden="true">
+            <i aria-hidden="true"></i>
+          </button>
+          <div class="lab-footer">
+            <div class="negative" role="group" aria-label="比較するカットを選ぶ">
+              <button type="button" data-take="1" data-subject="花の間に立つモデル" aria-label="花のカット" aria-pressed="true"><img src="edition/roll1-compact.webp" alt="" loading="lazy"></button>
+              <button type="button" data-take="2" data-subject="青空を背に振り向くモデル" aria-label="青空のカット" aria-pressed="false"><img src="edition/roll2-compact.webp" alt="" loading="lazy"></button>
+              <button type="button" data-take="3" data-subject="街を歩く赤いシャツのモデル" aria-label="街のカット" aria-pressed="false"><img src="edition/roll3-compact.webp" alt="" loading="lazy"></button>
+            </div>
+            <p>写真に触れて、色を切り替える</p>
+          </div>
+          <figcaption>AI映像『The Girl』の3カットに、アプリの色変換だけを適用した見本です。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="page field" id="fdc" data-name="FDC" data-jp="アパレルブランドの内製化支援" data-img="diary" aria-labelledby="field-title">
+      <div class="spread">
+        <div class="field-copy">
+          <h2 id="field-title"><span>F<i>D</i>C</span><small>Forward<br>Deployed<br>Creator</small></h2>
+          <h3>来シーズンのルックを、<br>自分たちの手で。</h3>
+          <p>新作のニットは5色。撮影できたのは1色。残りの4色を、どう見せるか。</p>
+          <p>アパレルブランドのチームに入り、色や編み目を実物と見比べながら、AIで着用画像を一緒につくります。次の一着は、私がいなくてもつくれるように。手順を整え、ツールも開発して、<strong>仕組みごと納品できます。</strong></p>
+          <p>現場で技術を実装するエンジニア、FDE。そのクリエイティブ版が、私の考えるFDCです。</p>
+          <p class="field-aside">ファッション誌なら、誌面の一枚を縦動画にする方法を編集部と一緒に考えます。</p>
+          <a class="turn-story" href="#menu">仕事のご依頼と料金 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <figure class="color-stack">
+          <a href="edition/cinema/diary.mp4" data-play="diary" aria-label="Nobok’s Color Diary 本編を再生 28秒">
+            <img loading="lazy" src="edition/diary-pistachio.webp" alt="" class="diary-back">
+            <img loading="lazy" src="edition/diary-lilac.webp" alt="" class="diary-front">
+            <video class="loop" data-loop="diary" poster="edition/diary.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <span class="diary-play"><svg aria-hidden="true"><use href="#triangle"/></svg> 00:28</span>
+          </a>
+          <figcaption><i>Nobok’s Color Diary</i><span>東京の毎日を、1日1色。</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="menu" class="page services" data-name="Services" data-jp="仕事のご依頼" data-img="ordinary" aria-labelledby="services-title">
+      <div class="spread">
+        <div class="service-inner">
+          <div class="service-film">
+            <div class="label kicker">Creative services <i></i> Menu</div>
+            <h2 class="english" id="services-title">Work <em>with me.</em></h2>
+            <video class="loop" data-loop="ordinary" poster="edition/ordinary.webp" muted loop playsinline preload="none" aria-label="架空ブランド notfukuda の映像 An Ordinary Day"></video>
+          </div>
+          <div class="rates">
+            <h3>来シーズンの一着を、<br>どう見せましょうか。</h3>
+            <p>ルックブック、ECの着用画像、SNSの縦動画、ブランドサイト。一枚の写真から、シーズンを通した企画・制作までお受けします。<a class="rates-link" href="#fdc">FDC</a>として、社内ツールの開発やスタッフの育成も。</p>
+            <dl>
+              <div><dt>AIビジュアル・映像制作</dt><dd>¥50,000〜</dd></div>
+              <div><dt>クリエイティブの内製化支援 <small>FDC</small></dt><dd>¥200,000〜</dd></div>
+              <div><dt>出演・対談・番組の企画編集</dt><dd>応相談</dd></div>
+              <div><dt>個人レクチャー <small>オンライン・1時間</small></dt><dd>¥50,000〜</dd></div>
+              <div><dt>教材の配布 <small>アフターケア応相談</small></dt><dd>¥50,000〜</dd></div>
+              <div><dt>AIファッションモデル制作・運用</dt><dd>¥100,000〜</dd></div>
+            </dl>
+            <div class="rate-link"><span>料金は内容に応じてご相談ください。</span><a href="#contact" class="text-link">ご相談はこちら <svg><use href="#arrow"/></svg></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page chapter hour" id="1406" data-name="14:06" data-jp="AIと出会った日" data-img="flower" aria-labelledby="clock-title">
+      <div class="spread">
+        <div class="clock-place">
+        <div class="running"><em>06</em> FRIDAY <i></i> KANNAI, YOKOHAMA</div>
+        <button class="clock-window" aria-expanded="false" type="button" aria-label="14時06分の向こうの映像をひらく">
+          <video class="loop" data-loop="flower" poster="edition/flower.webp" muted loop playsinline preload="none" aria-label="映像作品 Underwater Flowers"></video>
+          <span class="clock-cover" aria-hidden="true"></span>
+        </button>
+        <div class="clock-legend"><span>数字に触れて、映像をひらく</span><a href="edition/cinema/waterflower.mp4" data-play="waterflower"><svg><use href="#triangle"/></svg> Underwater Flowers　01:04</a></div>
+        <p class="stopover"><time datetime="2025-01-31T14:06:00+09:00">2025年1月31日、14時06分。</time>横須賀まで、自転車で行く途中でした。<br>関内でひと休みして、Xを開きました。</p>
+        </div>
+        <div class="clock-copy">
+          <h2 id="clock-title">人は、雷に<b>2</b>回打たれないと<br>変われない。<span>私はそう思っています。</span></h2>
+          <p>数カ月前から、まさるくんに「AIを触れ」と言われていました。</p>
+          <p>その日、Xに流れてきたのは、私がUI/UXデザイナーとして尊敬している深津貴之さんのポスト。私の記憶では、こんな内容でした。</p>
+          <p class="recollection">「これから5年後、私に仕事はないかもしれない」</p>
+          <p>あの深津さんが「これから無双する」なら、納得がいくんです。仕事がない？</p>
+          <p class="why">「どういう意味だろう？」</p>
+          <p>そこから、ChatGPTを触り始めました。興味があったのは、AIで何かをつくることより、AIで社会がどうなるか。初めの数カ月はLLMしか触っていません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page chapter sauna" id="sauna" data-name="Off duty" data-jp="サウナにて" data-img="key" aria-labelledby="sauna-title">
+      <div class="spread">
+        <div class="pool" aria-hidden="true"><div class="shimmer"></div><div class="vapour"></div></div>
+        <div class="locker">
+          <button type="button" class="keytag" aria-pressed="false" aria-label="ロッカーキーを裏返す">
+            <span class="key-flip">
+              <img src="edition/key.svg" alt="仮アルバイト見習い　福田京平">
+              <span class="key-back"><b>14:06</b><small>31 JAN. 2025</small></span>
+            </span>
+          </button>
+          <span class="flip-hint">キーを裏返す <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M17.5 9.5a7.4 7.4 0 1 1-2-4.6L17.5 7m-5 0h5V2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        </div>
+        <div class="narrator">
+          <div class="running"><em>07</em> OLD ROOKIE SAUNA</div>
+          <h2 id="sauna-title">仮アルバイト<br>見習いの福田です。</h2>
+          <p>話を少し戻します。編集長の次が、仮で、しかも、見習いです。</p>
+          <p>中学の同級生が店長をしているオールドルーキーサウナで、2年近く働きました。床を磨いて、水風呂を洗って。店長に言われて、毎日「サウナイキタイ」に長い文章も書いていました。</p>
+          <p>ひと月ほどで、読むのが嫌になったから週3回にしてくれ、と言われました。<br>書けって言ったの、あなたですよね。</p>
+          <a class="sauna-log" href="https://sauna-ikitai.com/saunners/353374" target="_blank" rel="noopener noreferrer">
+            <span>サウナイキタイで福田のサ活を読む <svg aria-hidden="true"><use href="#external"/></svg></span>
+            <small>sauna-ikitai.com/saunners/353374</small>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page chapter onair" id="onair" data-name="On air" data-jp="出演と編集" data-img="kyohei" aria-labelledby="air-title">
+      <div class="spread">
+        <div class="air-art">
+          <div class="air-face">
+            <img class="smile" loading="lazy" src="edition/kyohei.webp" alt="福田京平">
+            <div class="air-bug" aria-hidden="true"><i></i> ON AIR</div>
+            <div class="talk-type" aria-hidden="true"><span>店長、</span><span>ちょっと。</span></div>
+          </div>
+          <div class="air-desk" role="group" aria-label="オールドルーキーサウナの見どころ">
+            <div class="air-screen" id="air-screen">
+              <a class="air-poster" target="_blank" rel="noopener noreferrer" href="https://youtu.be/q6HXtT5mkco?t=64">
+                <span class="air-clock">01:04</span>
+                <span class="retort"><b>心構え、</b><b>要ります？</b></span>
+                <span class="air-hop"><svg aria-hidden="true"><use href="#triangle"/></svg>この場面をYouTubeで見る ↗</span>
+              </a>
+            </div>
+            <div class="air-controls">
+              <button type="button" data-cut-no="0" aria-pressed="true" aria-controls="air-screen">01　自宅</button>
+              <button type="button" data-cut-no="1" aria-pressed="false" aria-controls="air-screen">02　Zoom</button>
+              <button type="button" class="air-sound" aria-controls="air-screen" hidden>音を出す</button>
+              <a class="air-direct" href="https://youtu.be/q6HXtT5mkco?t=64" target="_blank" rel="noopener noreferrer" aria-label="この場面からYouTubeで見る">YouTube ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="narrator">
+          <div class="running"><em>08</em> ON CAMERA <i></i> 出演・編集</div>
+          <h2 id="air-title">ツッコんだのも、<br>そこを残したのも、私。</h2>
+          <p>オールドルーキーサウナの公式YouTubeに、二人で出ることになりました。あっちは店長、こっちは仮アルバイト見習い。でも、中学の同級生ですから。</p>
+          <p>サウナに入るにも心構えが要る、と店長が言う。それ、面倒くさくないですか。初めて来る人の代わりに、私が先に言う。編集するときも、そこは切りません。</p>
+          <p>サウナ好きの間では、『JELLY』の元編集長よりも、店長に物申す「仮アルバイト見習い」のほうが通りがいいんです。</p>
+          <div class="episodes">
+            <div><a class="ep" href="https://youtu.be/q6HXtT5mkco?t=64" data-phrase="心構え、|要ります？" target="_blank" rel="noopener noreferrer"><svg><use href="#triangle"/></svg><span><small>01:04　店長の自宅で</small>サウナに入る心構え、要ります？</span></a><a href="https://youtu.be/q6HXtT5mkco" target="_blank" rel="noopener noreferrer" aria-label="サウナに入る心構えの回を最初からYouTubeで見る">全編 <svg><use href="#external"/></svg></a></div>
+            <div><a class="ep" href="https://youtu.be/QYdkJ1nC2j8?t=511" data-phrase="チャンネル登録、|どっちが頼む？" target="_blank" rel="noopener noreferrer"><svg><use href="#triangle"/></svg><span><small>08:31　経営者とサウナ、Zoomで</small>チャンネル登録、どっちが頼む？</span></a><a href="https://youtu.be/QYdkJ1nC2j8" target="_blank" rel="noopener noreferrer" aria-label="経営者がサウナに入るべき理由の回を最初からYouTubeで見る">全編 <svg><use href="#external"/></svg></a></div>
+          </div>
+          <div class="broadcast">オールドルーキーサウナ 公式YouTube　／　2本とも出演・編集</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page contact" id="contact" data-name="Contact" data-jp="お問い合わせ" data-img="contact" aria-labelledby="contact-title">
+      <div class="spread">
+        <div class="contact-movie"><video class="loop" data-loop="contact" muted loop playsinline preload="none" poster="edition/contact.webp" aria-label="赤い着物とサングラスの花魁"></video></div>
+        <div class="contact-inner">
+          <div class="label kicker">Colophon <i></i> Kyohei Fukuda</div>
+          <h2 id="contact-title" class="english"><em>Contact</em></h2>
+          <p>出演、映像制作、ツール開発、内製化のご相談はこちらへ。</p>
+          <a class="email" href="mailto:fukuda@notfukuda.com">fukuda@notfukuda.com <svg><use href="#external"/></svg></a>
+          <nav aria-label="ソーシャルメディア">
+            <a href="https://x.com/not_fukuda" rel="noopener noreferrer" target="_blank">X</a>
+            <a href="https://www.instagram.com/not_fukuda/" rel="noopener noreferrer" target="_blank">Instagram</a>
+            <a href="https://www.youtube.com/@not_fukuda" rel="noopener noreferrer" target="_blank">YouTube</a>
+            <a href="https://www.tiktok.com/@not_fukuda" rel="noopener noreferrer" target="_blank">TikTok</a>
+            <a href="https://www.behance.net/gallery/234043473/AI-Video-Kyohei-Fukuda-Portfolio" rel="noopener noreferrer" target="_blank">Behance</a>
+          </nav>
+          <a class="ps" href="#cover">追伸　表紙に、ずいぶん大きく名前を入れてしまいました。<svg><use href="#arrow"/></svg></a>
+          <span class="label copy">© Kyohei Fukuda　2026</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <aside id="margin-note" class="margin-note" aria-label="福田京平の編集メモ" hidden>
+    <svg class="marks" width="100%" height="100%" fill="none" aria-hidden="true">
+      <path class="mark-ring" pathLength="1"></path>
+      <path class="mark-line" pathLength="1"></path>
+    </svg>
+    <div class="manuscript" aria-live="polite" aria-atomic="true">
+      <span class="label"></span>
+      <h3></h3><p></p>
+      <button type="button" class="close" aria-label="赤字を閉じる"></button>
     </div>
-    <div class="page-no">014</div>
-  </section>
-</main>
-
-<dialog class="film-viewer" id="filmViewer" aria-labelledby="filmTitle">
-  <div class="film-viewer__bar">
-    <span id="filmTitle"></span>
-    <button class="film-viewer__close" id="filmClose" type="button" aria-label="動画を閉じる"></button>
-  </div>
-  <div class="film-viewer__stage">
-    <video class="film-viewer__player" id="filmPlayer" controls playsinline preload="none"></video>
-  </div>
-</dialog>
-
-<script>
-  const pages = [...document.querySelectorAll("[data-page]")];
-  const progressBar = document.getElementById("progressBar");
-  const currentPage = document.getElementById("currentPage");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const btcCreative = document.getElementById("btcCreative");
-  const btcTechnology = document.getElementById("btcTechnology");
-  const filmViewer = document.getElementById("filmViewer");
-  const filmPlayer = document.getElementById("filmPlayer");
-  const filmTitle = document.getElementById("filmTitle");
-  const filmClose = document.getElementById("filmClose");
-  const reelCards = [...document.querySelectorAll(".reel-card[data-film-src]")];
-  let ticking = false;
-
-  function syncPage() {
-    const midpoint = window.innerHeight * .5;
-    let active = pages[0];
-    let shortestDistance = Infinity;
-
-    pages.forEach((page) => {
-      const rect = page.getBoundingClientRect();
-      const containsMidpoint = rect.top <= midpoint && rect.bottom >= midpoint;
-      const distance = containsMidpoint ? 0 : Math.min(Math.abs(rect.top - midpoint), Math.abs(rect.bottom - midpoint));
-      if (distance < shortestDistance) {
-        shortestDistance = distance;
-        active = page;
-      }
-      page.classList.toggle("is-active", rect.bottom > 0 && rect.top < window.innerHeight);
-    });
-
-    const number = Number(active.dataset.page);
-    currentPage.textContent = String(number).padStart(2, "0");
-    progressBar.style.width = `${number / pages.length * 100}%`;
-  }
-
-  function syncVideos() {
-    document.querySelectorAll("video").forEach((video) => {
-      if (video === filmPlayer) return;
-      if (filmViewer.open) {
-        video.pause();
-        return;
-      }
-      const rect = video.getBoundingClientRect();
-      const nearViewport = rect.bottom > -window.innerHeight * .5 && rect.top < window.innerHeight * 1.5;
-      if (reducedMotion.matches || !nearViewport) {
-        video.pause();
-      } else {
-        video.play().catch(() => {});
-      }
-    });
-  }
-
-  function openFilm(card) {
-    document.body.classList.add("film-open");
-    reelCards.forEach((reelCard) => reelCard.querySelector("video").pause());
-    filmTitle.textContent = card.dataset.filmTitle;
-    filmPlayer.src = card.dataset.filmSrc;
-    filmPlayer.load();
-    filmViewer.showModal();
-    filmPlayer.play().catch(() => {});
-  }
-
-  function releaseFilm() {
-    filmPlayer.pause();
-    filmPlayer.removeAttribute("src");
-    filmPlayer.load();
-    document.body.classList.remove("film-open");
-    updateFrame();
-  }
-
-  reelCards.forEach((card) => {
-    card.addEventListener("click", () => openFilm(card));
-    card.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        openFilm(card);
-      }
-    });
-  });
-
-  filmClose.addEventListener("click", () => filmViewer.close());
-  filmViewer.addEventListener("click", (event) => {
-    if (event.target === filmViewer) filmViewer.close();
-  });
-  filmViewer.addEventListener("close", releaseFilm);
-
-  function updateFrame() {
-    syncPage();
-    syncVideos();
-    ticking = false;
-  }
-
-  function requestUpdate() {
-    if (!ticking) {
-      requestAnimationFrame(updateFrame);
-      ticking = true;
-    }
-  }
-
-  function lockBtcMotion() {
-    if (!reducedMotion.matches && btcCreative.readyState >= 2 && btcTechnology.readyState >= 2 && !btcCreative.paused) {
-      const drift = btcTechnology.currentTime - btcCreative.currentTime;
-      if (Math.abs(drift) > .08) {
-        btcTechnology.currentTime = btcCreative.currentTime;
-        btcTechnology.playbackRate = 1;
-      } else {
-        btcTechnology.playbackRate = Math.max(.94, Math.min(1.06, 1 - drift * .75));
-      }
-      if (btcTechnology.paused) btcTechnology.play().catch(() => {});
-    }
-    requestAnimationFrame(lockBtcMotion);
-  }
-
-  window.addEventListener("scroll", requestUpdate, { passive: true });
-  window.addEventListener("resize", requestUpdate);
-  window.addEventListener("load", updateFrame);
-  updateFrame();
-  lockBtcMotion();
-</script>
+  </aside>
+  <footer class="folio">
+    <div class="folio-left">
+      <button class="motion" aria-label="誌面の動きを止める" aria-pressed="true"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><span>Motion on</span></button>
+      <button class="pencil" type="button" aria-pressed="false" aria-controls="margin-note" aria-label="編集長の赤字を見る">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M4 21 6 15 20 1Q26 1 26 7L12 21 4 22ZM18 3 24 9M6 15 12 21M2 26Q10 22 25 25" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 21 7 17 10 20Z" fill="currentColor"/></svg>
+        <span>赤字を見る</span>
+      </button>
+    </div>
+    <button class="scroll" aria-label="次のページへ"><span>Scroll</span><svg><use href="#arrow"/></svg></button>
+    <div class="pagination">
+      <div class="peek" aria-hidden="true"><img alt="" src="edition/films.webp"><span></span></div>
+      <button class="prev" aria-label="前のページへ"><svg><use href="#arrow"/></svg></button>
+      <button class="count" aria-label="目次を開く" aria-haspopup="dialog" aria-controls="contents"><strong>01</strong><i></i><span>16</span></button>
+      <button class="next" aria-label="次のページへ"><svg><use href="#arrow"/></svg></button>
+    </div>
+  </footer>
+  <dialog id="contents" aria-labelledby="contents-title">
+    <div class="index-body">
+      <div class="index-title"><h2 id="contents-title" class="english">Contents</h2><button class="close" aria-label="目次を閉じる" autofocus></button></div>
+      <div class="index-main"><nav aria-label="目次"></nav><div class="index-art" aria-hidden="true"><img alt="" src="edition/cover.webp"><video muted loop playsinline preload="none"></video></div></div>
+      <div class="label issue-number">KYOHEI FUKUDA　/　14:06</div>
+    </div>
+  </dialog>
+  <dialog id="theatre" aria-labelledby="film-title">
+    <div class="theatre-head"><h2 id="film-title"></h2><a id="film-post" target="_blank" rel="noopener noreferrer" hidden>Xの投稿を見る ↗</a><button class="close" aria-label="再生を閉じる" autofocus></button></div>
+    <video id="projector" controls playsinline preload="none"></video>
+    <div class="theatre-foot"><p></p><a href="#" target="_blank" rel="noopener noreferrer">別タブで見る  ↗</a></div>
+  </dialog>
 </body>
 </html>
