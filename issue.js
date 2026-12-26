@@ -601,7 +601,7 @@
   $('.prev').addEventListener('click', prev);
   $('.next').addEventListener('click', next);
   cue.addEventListener('click', next);
-  const pageFor = (hash) => pages.findIndex((p) => p.id === hash.slice(1));
+  const pageFor = (hash) => pages.findIndex((p) => p.id === (hash === '#sauna' ? 'onair' : hash.slice(1)));
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -619,7 +619,6 @@
     cover: [cream, cream, 'transparent'],
     ip: [cream, cream, '#300916'],
     editor: ['#0a0a0a', '#0a0a0a', '#ffffff'],
-    sauna: ['#0a0a0a', '#0a0a0a', '#e4e4e4'],
     onair: [cream, ink, '#ffffff'],
     1406: [cream, cream, '#101010'],
     fashion: [cream, cream, '#090909'],
@@ -1247,23 +1246,14 @@ main.addEventListener('touchcancel', () => {
       0.43,
       0.38,
     ],
-    sauna: [
-      'こにちわ！',
-      'サ活はいつも「こにちわ！」で始めて「せば！」で締める。間は好き放題です。一日の出来事を時刻で並べた日も、「あ」を44回並べた日もあります。',
-      '.keytag',
-      0.57,
-      0.67,
-      0.39,
-      0.22,
-    ],
     onair: [
-      'チャンネル登録は、誰が頼む？',
-      '普通なら、ひと言で済むお願いです。どっちが言うかでもめ始めると、そっちのほうを見せたくなる。',
-      '.episodes div:last-child',
-      0.46,
-      0.47,
+      '書けって言ったの、あなたですよね。',
+      '店長に言われて「サウナイキタイ」に毎日、長い文章を書きました。ひと月ほどで、読むのが嫌になったから週3回にしてくれ、と言われました。',
+      '.sauna-log',
       0.43,
-      0.49,
+      0.5,
+      0.27,
+      0.52,
     ],
     1406: [
       '行き先は、横須賀。',
@@ -1349,7 +1339,7 @@ main.addEventListener('touchcancel', () => {
     ],
     cpp: [
       '着替えは、柱のかげで。',
-      '回転木馬の柱がレンズの前を通る。ほんの一瞬、モデルの姿が隠れる。そこが、着替えどきです。',
+      '「10枚の絵をつなげられる」と聞いて、私が思いついたのは、回転木馬の上での早着替えでした。柱がレンズの前を通る一瞬が、着替えどきです。',
       '.orbit',
       0.5,
       0.5,
