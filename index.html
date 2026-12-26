@@ -19,8 +19,8 @@
   <meta name="twitter:image" content="https://notfukuda.com/edition/cover-share.jpg">
   <link rel="icon" type="image/svg+xml" href="edition/asterisk.svg">
   <link rel="preload" href="edition/cover.webp" as="image" fetchpriority="high" media="(min-width:761px)">
-  <link rel="stylesheet" href="issue.css">
-  <script defer src="issue.js"></script>
+  <link rel="stylesheet" href="issue.css?v=3d55070ce414">
+  <script defer src="issue.js?v=1e627ebfcfde"></script>
 </head>
 <body data-current="cover">
   <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -35,9 +35,13 @@
       <img src="edition/kyohei.webp" width="48" height="48" alt="福田京平">
     </a>
     <a class="identity" href="#cover" aria-label="福田京平　表紙へ">
-      <span class="kanji">福田京平</span><span class="signature">KYOHEI FUKUDA</span>
+      <span class="kanji"><span>福</span><span>田</span><span>京</span><span>平</span></span><span class="signature">KYOHEI FUKUDA</span>
       <span class="identity-info"><b>14:06</b><span>AI時代のファッション編集長</span></span>
     </a>
+    <button class="fold-trigger" type="button" aria-controls="selves" aria-haspopup="dialog" aria-label="福田京平をめくる">
+      <span class="fold-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="aside-voice">私をめくる</span><span class="open-cross" aria-hidden="true">＋</span>
+    </button>
     <nav class="nav" aria-label="サイトナビゲーション">
       <a href="#latest">Films</a>
       <a href="#editor">Story</a>
@@ -185,11 +189,14 @@
             </a>
             <figcaption><i>Double Take</i><span><small>コマ送り</small> Kling 4.5 Preview</span></figcaption>
           </figure>
-          <dl class="credits">
+          <details class="background-notes" open>
+            <summary>映像制作、登壇のことも。</summary>
+            <dl class="credits">
             <div><dt>Film</dt><dd>文字でつくったドレスを、モデルに着せて歩かせる。<span class="film-spelling">『Typo Chic』</span>は大阪・関西万博の大きなスクリーンで上映されました。<div class="bio-links"><a href="#awards">受賞・上映歴 ↗</a></div></dd></div>
             <div><dt>AI Creator</dt><dd>今は、AIでつくったもので生活するようになりました。広告、ファッションフィルム、短編アニメ。制作の道具も自分でつくります。<div class="bio-links"><a href="#previs">自分プリビズ ↗</a><a href="#seeing">表現工学 ↗</a></div></dd></div>
             <div><dt>Talk</dt><dd>前橋工科大学やMIRAICHIで、自分がどうつくっているのかを話す機会もいただきました。人前で話すのも、私の仕事のひとつです。<div class="bio-links"><a href="#onair">出演の記録 ↗</a><a href="#cpp">CPP ↗</a></div></dd></div>
           </dl>
+          </details>
         </div>
       </div>
     </section>
@@ -576,7 +583,7 @@
             <a href="https://www.tiktok.com/@not_fukuda" rel="noopener noreferrer" target="_blank">TikTok</a>
             <a href="https://www.behance.net/gallery/234043473/AI-Video-Kyohei-Fukuda-Portfolio" rel="noopener noreferrer" target="_blank">Behance</a>
           </nav>
-          <a class="ps" href="#cover">追伸　表紙に、ずいぶん大きく名前を入れてしまいました。<svg><use href="#arrow"/></svg></a>
+          <a class="ps" href="#cover"><span class="ps-copy">追伸　表紙に、ずいぶん大きく<span>名前を入れてしまいました。</span></span><svg><use href="#arrow"/></svg></a>
           <span class="label copy">© Kyohei Fukuda　2026</span>
         </div>
       </div>
@@ -609,6 +616,37 @@
       <button class="next" aria-label="次のページへ"><svg><use href="#arrow"/></svg></button>
     </div>
   </footer>
+  <dialog id="selves" aria-labelledby="selves-title">
+    <div class="portrait-fold">
+      <header class="fold-heading">
+        <h2 id="selves-title">福田京平をめくる<span>。</span></h2>
+        <span class="fold-imprint" aria-hidden="true">KYOHEI FUKUDA　　/　　14:06</span>
+        <button type="button" class="close" aria-label="肖像を閉じる" autofocus></button>
+      </header>
+      <div class="portrait" role="group" aria-label="名前を一文字ずつめくる">
+        <button class="face" type="button" aria-pressed="false" aria-label="福　編集長" aria-controls="fold-copy">
+          <span class="fold-sheet"><span class="recto"></span><span class="verso"><video data-loop="issue-sept" poster="edition/issue-sept.webp" muted loop playsinline preload="none" aria-hidden="true"></video></span></span>
+          <span class="face-caption"><small>01<em>編集長</em></small><b>福</b></span>
+        </button>
+        <button class="face" type="button" aria-pressed="false" aria-label="田　映像作家" aria-controls="fold-copy">
+          <span class="fold-sheet"><span class="recto"></span><span class="verso"></span></span>
+          <span class="face-caption"><small>02<em>映像作家</em></small><b>田</b></span>
+        </button>
+        <button class="face" type="button" aria-pressed="false" aria-label="京　開発者" aria-controls="fold-copy">
+          <span class="fold-sheet"><span class="recto"></span><span class="verso"></span></span>
+          <span class="face-caption"><small>03<em>開発者</em></small><b>京</b></span>
+        </button>
+        <button class="face" type="button" aria-pressed="false" aria-label="平　出役" aria-controls="fold-copy">
+          <span class="fold-sheet"><span class="recto"></span><span class="verso"></span></span>
+          <span class="face-caption"><small>04<em>出役</em></small><b>平</b></span>
+        </button>
+      </div>
+      <div class="fold-copy" id="fold-copy" aria-live="polite" aria-atomic="true">
+        <p>一文字ずつ、めくってみてください。</p>
+        <div class="fold-jumps"></div>
+      </div>
+    </div>
+  </dialog>
   <dialog id="contents" aria-labelledby="contents-title">
     <div class="index-body">
       <div class="index-title"><h2 id="contents-title" class="english">Contents</h2><button class="close" aria-label="目次を閉じる" autofocus></button></div>

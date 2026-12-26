@@ -14,7 +14,8 @@
     theatre = $('#theatre'),
     player = $('#projector');
   const grid = $('#films');
-  const isModal = () => contents.open || theatre.open;
+  const selves = $('#selves');
+  const isModal = () => contents.open || theatre.open || selves.open;
   const motion = $('.motion');
   const bar = $('.count strong');
   const cue = $('.scroll');
@@ -421,7 +422,7 @@
     if (theatre.open && player.hasAttribute('src'))
       $('.theatre-foot p').textContent = '読み込めませんでした。「別タブで見る」をお試しください。';
   });
-  for (const dlg of [theatre, contents]) {
+  for (const dlg of [theatre, contents, selves]) {
     $('.close', dlg).addEventListener('click', () => dlg.close());
     dlg.addEventListener('close', () => {
       if (dlg === theatre) {
@@ -524,9 +525,9 @@
   function goTo(n, instant = false) {
     hidePeek();
     n = Math.max(0, Math.min(pages.length - 1, n));
-    if (contents.open) {
+    if (contents.open || selves.open) {
       pendingPage = n;
-      contents.close();
+      (contents.open ? contents : selves).close();
       return;
     }
     if (theatre.open) return;
@@ -534,7 +535,7 @@
     if (
       !instant &&
       document.activeElement?.matches(
-        'main a:focus-visible, .masthead a:focus-visible, .hamburger:focus-visible',
+        'main a:focus-visible, .masthead a:focus-visible, .masthead button:focus-visible',
       )
     ) {
       to.tabIndex = -1;
@@ -543,10 +544,22 @@
     const top = to.offsetTop;
     const direct = Math.abs(n - active) > 1;
     if (direct && !instant && !calm() && typeof document.startViewTransition === 'function') {
-      document.startViewTransition(() => {
-        window.scrollTo({ top, behavior: 'instant' });
+      // A resize (including rotation) can cancel the browser screenshot.
+      // The navigation itself still runs, using the destination's new position.
+      const transition = document.startViewTransition(() => {
+        window.scrollTo({ top: to.offsetTop, behavior: 'instant' });
         paint();
       });
+      if (transition) {
+        const skip = () => transition.skipTransition();
+        const cleanup = () => removeEventListener('resize', skip);
+        addEventListener('resize', skip, { once: true });
+        transition.ready.catch((err) => {
+          if (!['AbortError', 'InvalidStateError'].includes(err.name)) throw err;
+          measureLater();
+        });
+        transition.finished.then(cleanup, cleanup);
+      }
     } else {
       window.scrollTo({ top, behavior: instant || calm() || direct ? 'instant' : 'smooth' });
     }
@@ -566,7 +579,7 @@
     const number = (active + offset + pages.length) % pages.length;
     const p = pages[number];
     $('img', peek).src = thumb(p.dataset.img);
-    $('span', peek).textContent = two(number + 1) + '　' + p.dataset.jp;
+    $('span', peek).textContent = two(number + 1) + '　' + (voices[p.id] || p.dataset.jp);
     peek.classList.add('show');
   }
   for (const [button, offset] of [
@@ -640,6 +653,7 @@
     hidePeek();
     active = n;
     document.body.dataset.current = pages[n].id;
+    signPage(n);
     bar.textContent = two(n + 1);
     html.style.setProperty('--progress', ((n + 1) / pages.length) * 100 + '%');
     const last = n === pages.length - 1;
@@ -659,7 +673,7 @@
   const paper = document.createElement('div');
   paper.className = 'paper-turn';
   paper.setAttribute('aria-hidden', 'true');
-  paper.innerHTML = '<i></i>';
+  paper.innerHTML = '<i><span class="leaf-sign"><b>福田京平</b></span></i>';
   paper.hidden = true;
   document.body.append(paper);
   pages.forEach((p, i) => {
@@ -673,8 +687,16 @@
     syncPageLink = true;
     requestPaint();
   });
+  function pin(p) {
+    if (p.used) return;
+    p.spread.parentElement.style.height = p.height + 'px';
+    p.spread.classList.add('turn-surface');
+    p.used = true;
+  }
   function unpin(p) {
     if (!p.used) return;
+    p.spread.parentElement.style.removeProperty('height');
+    p.spread.classList.remove('turn-surface');
     p.spread.style.removeProperty('transform');
     p.spread.style.removeProperty('clip-path');
     p.spread.style.removeProperty('will-change');
@@ -709,8 +731,8 @@
       }
       // The facing page starts just below the scroll area and rises behind the outgoing sheet.
       if (dy > 0.5 && i > 0) {
-        p.used = true;
-        p.spread.style.transform = 'translate3d(0,' + (-dy).toFixed(2) + 'px,0)';
+        pin(p);
+        p.spread.style.transform = 'translate3d(0,0,0)';
         p.spread.style.clipPath = '';
         return;
       }
@@ -719,7 +741,7 @@
         return;
       }
       const f = Math.max(0, Math.min(1, 1 - remaining / H));
-      const lift = H - remaining,
+      const lift = Math.min(0, H - p.height),
         pressure = Math.sin(f * Math.PI);
       const slope = Math.min(16, (11 * W) / H) * pressure;
       const deviation = 0.5 * H * Math.tan((slope * Math.PI) / 180);
@@ -730,9 +752,9 @@
       p.spread.style.clipPath =
         'polygon(0 0,' + upper.toFixed(1) + 'px 0,' + lower.toFixed(1) + 'px 100%,0 100%)';
       p.spread.style.willChange = 'clip-path,transform';
-      p.used = true;
+      pin(p);
       edge = true;
-      const width = Math.min(245, W * 0.21) * pressure;
+      const width = Math.min(358, W * 0.4) * pressure;
       paper.firstElementChild.style.width = width.toFixed(2) + 'px';
       paper.firstElementChild.style.transform =
         'translate3d(' + (x - width * 0.83).toFixed(2) + 'px,0,0) rotate(' + slope.toFixed(2) + 'deg)';
@@ -807,34 +829,347 @@
       }
     }
   });
-  let swipe = null;
-  const main = $('main');
-  main.addEventListener(
-    'touchstart',
-    (e) => {
-      swipe =
-        e.touches.length === 1 &&
-        !e.target.closest('.air-desk,.pressroom,.pair-controls,.finder,.negative,.orbit,.keytag')
-          ? e.touches[0]
-          : null;
-    },
-    { passive: true },
-  );
-  main.addEventListener(
-    'touchend',
-    (e) => {
-      if (!swipe || isModal()) return;
-      const t = e.changedTouches[0],
-        dx = t.clientX - swipe.clientX,
-        dy = t.clientY - swipe.clientY;
-      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 2.2) dx < 0 ? next() : prev();
-      swipe = null;
-    },
-    { passive: true },
-  );
-  main.addEventListener('touchcancel', () => {
-    swipe = null;
+// The running head is a sentence that travels with the reader.
+const voices = {
+  cover: '私をめくる',
+  latest: 'まず、私の映像から。',
+  editor: '編集長でした。',
+  btc: 'ラフが、プロンプトに。',
+  previs: '私が、絵コンテ。',
+  fashion: '一日で、ブランドのHPを。',
+  ip: 'ふたりを育てています。',
+  awards: '万博のスクリーンに。',
+  cpp: 'つくりながら、試す。',
+  seeing: 'カメラもつくりました。',
+  fdc: '現場に入ります。',
+  menu: '来シーズンの一着を。',
+  1406: '関内で、14時06分。',
+  sauna: '仮アルバイト見習い。',
+  onair: '出て、ツッコんで、編集。',
+  contact: '次は、ご一緒に。',
+};
+const byline = $('.fold-trigger');
+const voice = $('.aside-voice', byline);
+// Four encounters, kept just for the current reading. Never infer the missing pages
+// from a high folio number: jumping to Contact must not fill an unread portrait.
+const encounters = new Map([
+  ['editor', 0],
+  ['latest', 1],
+  ['seeing', 2],
+  ['onair', 3],
+]);
+const readSides = new Set();
+const miniLeaves = $$('.fold-icon i', byline);
+function signPage(n) {
+  delta = 0;
+  clearTimeout(peekTimer);
+  const id = pages[n].id;
+  const seen = encounters.get(id);
+  if (seen !== undefined) {
+    readSides.delete(seen);
+    readSides.add(seen);
+  }
+  miniLeaves.forEach((leaf, i) => leaf.classList.toggle('read', readSides.has(i)));
+  const line =
+    id === 'contact' && readSides.size === 4 ? '四つとも、私です。' : voices[id] || pages[n].dataset.jp;
+  voice.textContent = line;
+  byline.setAttribute('aria-label', '福田京平をめくる　' + line);
+  if (calm()) return;
+  $$('.kanji span, .fold-icon i', $('.masthead')).forEach((el, i) => {
+    el.animate(
+      [
+        { transform: 'perspective(250px) rotateY(-94deg)' },
+        { transform: 'perspective(250px) rotateY(0deg)' },
+      ],
+      { duration: 385, delay: (i % 4) * 53, fill: 'backwards', easing: 'cubic-bezier(.19,.85,.2,1)' },
+    );
   });
+  voice.animate(
+    [
+      { transform: 'translateY(.65em)', opacity: 0 },
+      { transform: 'translateY(0)', opacity: 1 },
+    ],
+    { duration: 330, delay: 95, fill: 'backwards', easing: 'ease-out' },
+  );
+}
+
+// The four leaves stay turned independently. Last touched side owns the caption.
+const sides = [
+  ['顔にはかけたくない。服も見せたい。', ['editor', '『JELLY』の頃'], ['btc', 'ラフとAI']],
+  ['とうとう、文字を着せてしまいました。', ['latest', 'AI Films'], ['awards', '上映・受賞歴']],
+  ['好きな写りを、次も撮れるようにする。', ['seeing', 'カメラをつくる'], ['fdc', 'ブランドの現場へ']],
+  ['出るのも、編集するのも、私です。', ['previs', '自分プリビズ'], ['onair', 'サウナで出演']],
+];
+const faces = $$('.face', selves);
+const sideText = $('.fold-copy p', selves);
+const sideLinks = $('.fold-jumps', selves);
+const firstLine = sideText.textContent;
+let opened = [];
+const selectClip = $('.verso video', selves);
+function playSide() {
+  if (selves.open && !document.hidden && !calm() && faces[0].classList.contains('speaking')) {
+    playLoop(selectClip);
+  } else {
+    selectClip.pause();
+  }
+}
+function turnFace(i) {
+  if (i == null) {
+    opened = pages[active]?.id === 'cover' ? [] : [...readSides];
+    const here = encounters.get(pages[active]?.id);
+    if (here !== undefined) opened = opened.filter((index) => index !== here).concat(here);
+  } else if (i === opened.at(-1)) {
+    opened.pop();
+  } else {
+    opened = opened.filter((index) => index !== i).concat(i);
+  }
+  showFaces();
+}
+function showFaces() {
+  const focus = opened.at(-1);
+  faces.forEach((face, index) => {
+    face.setAttribute('aria-pressed', String(opened.includes(index)));
+    face.classList.toggle('speaking', index === focus);
+  });
+  const [copy, ...links] = sides[focus] || [firstLine];
+  sideText.replaceChildren();
+  for (const part of copy.match(/[^、。]+[、。]?/g) || [copy]) {
+    const phrase = document.createElement('span');
+    phrase.textContent = part;
+    sideText.append(phrase);
+  }
+  sideLinks.replaceChildren();
+  if (!links.length) {
+    const hint = document.createElement('span');
+    hint.className = 'drag-hint';
+    hint.textContent = '名前を横になぞっても、めくれます。';
+    sideLinks.append(hint);
+  }
+  for (const [id, label] of links) {
+    const a = document.createElement('a');
+    a.href = '#' + id;
+    a.textContent = label + '　→';
+    sideLinks.append(a);
+  }
+  playSide();
+}
+// One stroke can turn the entire name. A stroke beginning on a picture folds it back.
+const portrait = $('.portrait', selves);
+let stroke = null;
+let ignoreClickUntil = -Infinity;
+function releaseStroke() {
+  if (stroke && portrait.hasPointerCapture?.(stroke.id)) portrait.releasePointerCapture(stroke.id);
+  stroke = null;
+  portrait.classList.remove('drawing');
+}
+portrait.addEventListener('pointerdown', (e) => {
+  if (e.isPrimary === false || e.button !== 0) return releaseStroke();
+  const i = faces.indexOf(e.target.closest('.face'));
+  if (i < 0) return;
+  ignoreClickUntil = -Infinity;
+  stroke = {
+    id: e.pointerId,
+    x: e.clientX,
+    y: e.clientY,
+    start: i,
+    last: i,
+    started: false,
+    rect: portrait.getBoundingClientRect(),
+    reveal: !opened.includes(i),
+  };
+});
+portrait.addEventListener('pointermove', (e) => {
+  const s = stroke;
+  if (!s || e.pointerId !== s.id || !s.rect.width) return;
+  if (!e.buttons && e.pointerType === 'mouse') return releaseStroke();
+  const x = e.clientX - s.x;
+  const y = e.clientY - s.y;
+  const here = Math.min(3, Math.max(0, Math.floor((4 * (e.clientX - s.rect.left)) / s.rect.width)));
+  const first = !s.started;
+  if (first) {
+    if (Math.abs(y) > 12 && Math.abs(y) > Math.abs(x)) return releaseStroke();
+    if (Math.abs(x) < 12 || Math.abs(x) < 1.35 * Math.abs(y)) return;
+    s.started = true;
+    portrait.setPointerCapture?.(e.pointerId);
+    portrait.classList.add('drawing');
+  } else if (s.last === here) return;
+  const step = here >= s.last ? 1 : -1;
+  for (let i = first ? s.start : s.last + step; i !== here + step; i += step) {
+    opened = opened.filter((index) => index !== i);
+    if (s.reveal) opened.push(i);
+  }
+  s.last = here;
+  showFaces();
+});
+portrait.addEventListener('pointerup', (e) => {
+  if (stroke?.started) ignoreClickUntil = e.timeStamp + 400;
+  releaseStroke();
+});
+portrait.addEventListener('pointercancel', releaseStroke);
+portrait.addEventListener('lostpointercapture', (e) => {
+  if (e.target === portrait && e.pointerId === stroke?.id) releaseStroke();
+});
+selves.addEventListener('close', () => {
+  releaseStroke();
+  playSide();
+});
+document.addEventListener('visibilitychange', playSide);
+faces.forEach((face, i) =>
+  face.addEventListener('click', (e) => {
+    if (!e.detail || e.timeStamp > ignoreClickUntil) turnFace(i);
+  }),
+);
+byline.addEventListener('click', () => {
+  if (isModal()) return;
+  hidePeek();
+  turnFace(null);
+  openDialog(selves, byline);
+  playSide();
+  selves.scrollTop = 0;
+});
+
+// Keep the reading order; secondary credits unfold in place on a phone.
+const backgroundNotes = $('.background-notes');
+function layoutNotes() {
+  backgroundNotes.open = !narrow.matches;
+  measureLater();
+}
+layoutNotes();
+narrow.addEventListener('change', layoutNotes);
+backgroundNotes.addEventListener('toggle', measureLater);
+
+const main = $('main');
+function roomToRead(n, direction) {
+  const box = pages[n].getBoundingClientRect();
+  return direction > 0 ? box.bottom - innerHeight : -box.top;
+}
+function followEdge(n, direction) {
+  const to = pages[n + direction];
+  if (!to) return;
+  // Scroll back to the bottom of a long article, where the reader left it.
+  if (direction < 0 && to.offsetHeight > innerHeight + 2) {
+    hidePeek();
+    window.scrollTo({
+      top: to.offsetTop + to.offsetHeight - innerHeight,
+      behavior: calm() ? 'instant' : 'smooth',
+    });
+    requestPaint();
+  } else goTo(n + direction);
+}
+const zoomed = () => (window.visualViewport?.scale ?? 1) > 1.01;
+const formField = 'input,textarea,select,[contenteditable]';
+let delta = 0,
+  lastWheel = -Infinity,
+  lastTurn = -Infinity,
+  peekTimer = 0;
+// Accumulate a short wheel gesture at a boundary. An isolated nudge gets a preview.
+addEventListener(
+  'wheel',
+  (e) => {
+    if (
+      !e.cancelable ||
+      e.defaultPrevented ||
+      active < 0 ||
+      isModal() ||
+      zoomed() ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      e.altKey ||
+      calm() ||
+      Math.abs(e.deltaY) <= Math.abs(e.deltaX) ||
+      e.target.closest?.(formField + ',.manuscript,[role="slider"]')
+    )
+      return;
+    const now = e.timeStamp;
+    const gap = now - lastWheel;
+    const dir = Math.sign(e.deltaY);
+    lastWheel = now;
+    if (now - lastTurn < 490 || (now - lastTurn < 1450 && gap < 155)) {
+      e.preventDefault();
+      return;
+    }
+    lastTurn = -Infinity;
+    const pixels = e.deltaY * (e.deltaMode === 1 ? 24 : e.deltaMode === 2 ? innerHeight : 1);
+    const remaining = roomToRead(active, dir);
+    if (!pages[active + dir] || remaining > 2) {
+      delta = 0;
+      // A large last wheel tick may finish a paragraph, but should not skip the page edge.
+      if (remaining > 2 && Math.abs(pixels) > remaining && pages[active + dir]) {
+        e.preventDefault();
+        window.scrollTo({ top: scrollY + dir * remaining, behavior: 'instant' });
+      }
+      return;
+    }
+    e.preventDefault();
+    if (gap > 610 || Math.sign(delta) !== dir) delta = 0;
+    delta += pixels;
+    clearTimeout(peekTimer);
+    if (Math.abs(delta) >= 126) {
+      lastTurn = now;
+      delta = 0;
+      followEdge(active, dir);
+    } else if (Math.abs(delta) >= 5) {
+      showPeek(dir);
+      peekTimer = setTimeout(() => {
+        delta = 0;
+        hidePeek();
+      }, 710);
+    }
+  },
+  { passive: false },
+);
+
+// Finger motion inside an article remains native. The start page, not the
+// page under the finger at release, determines the single destination.
+const localControls = '.air-desk,.pressroom,.pair-controls,.finder,.negative,.orbit,.keytag';
+let swipe = null;
+main.addEventListener(
+  'touchstart',
+  (e) => {
+    swipe = null;
+    if (e.touches.length !== 1 || isModal() || zoomed() || active < 0 || e.target.closest(formField)) return;
+    const finger = e.touches[0];
+    if (finger.clientX < 16 || finger.clientX > innerWidth - 16) return;
+    swipe = {
+      x: finger.clientX,
+      y: finger.clientY,
+      n: active,
+      local: !!e.target.closest(localControls),
+      top: roomToRead(active, -1) <= 3,
+      end: roomToRead(active, 1) <= 3,
+    };
+  },
+  { passive: true },
+);
+main.addEventListener(
+  'touchend',
+  (e) => {
+    const origin = swipe;
+    swipe = null;
+    if (!origin || isModal() || zoomed() || e.defaultPrevented || active !== origin.n) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - origin.x,
+      dy = t.clientY - origin.y;
+    const x = Math.abs(dx),
+      y = Math.abs(dy);
+    const horizontal = !origin.local && x >= 36 && x > 1.5 * y;
+    const vertical =
+      y >= Math.max(42, Math.min(56, innerHeight * 0.06)) &&
+      y > 1.5 * x &&
+      (dy < 0 ? origin.end : origin.top);
+    if (!horizontal && !vertical) return;
+    const dir = (horizontal ? dx : dy) < 0 ? 1 : -1;
+    if (!pages[origin.n + dir]) return;
+    if (e.cancelable) e.preventDefault();
+    if (horizontal) goTo(origin.n + dir);
+    else followEdge(origin.n, dir);
+  },
+  { passive: false },
+);
+main.addEventListener('touchcancel', () => {
+  swipe = null;
+});
   $('#cover').addEventListener(
     'pointermove',
     (e) => {

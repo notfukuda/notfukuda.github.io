@@ -6951,3 +6951,959 @@ body[data-current='onair'] .motion i {
     --pencil: #981c36;
   }
 }
+
+/* Second way through the issue: read his name. */
+.masthead .identity {
+  margin-right: 0;
+}
+.kanji > span {
+  display: inline-block;
+  transform-origin: 0 50%;
+}
+.fold-trigger {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  white-space: nowrap;
+  margin: 0 auto 0 clamp(20px, 3vw, 56px);
+  font: 600 clamp(11px, 0.84vw, 15px)/1.25 var(--type);
+  letter-spacing: 0.035em;
+}
+.fold-icon {
+  display: flex;
+  width: 27px;
+  height: 20px;
+  align-items: stretch;
+  perspective: 80px;
+}
+.fold-icon i {
+  width: 25%;
+  background: currentColor;
+  transform: skewY(-19deg);
+  transition:
+    transform 0.4s var(--ease),
+    opacity 0.4s;
+}
+.fold-icon i:nth-child(even) {
+  transform: skewY(19deg);
+  opacity: 0.6;
+}
+.fold-trigger:is(:hover, :focus-visible) .fold-icon i {
+  transform: skewY(19deg);
+  opacity: 0.55;
+}
+.fold-trigger:is(:hover, :focus-visible) .fold-icon i:nth-child(even) {
+  transform: skewY(-19deg);
+  opacity: 1;
+}
+.open-cross {
+  font: 400 16px/1 var(--type);
+  margin-left: -5px;
+  transition: transform 0.4s var(--ease);
+}
+.fold-trigger:is(:hover, :focus-visible) .open-cross {
+  transform: rotate(90deg);
+}
+.leaf-sign {
+  position: absolute;
+  inset: 0 17% 0 23%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(90deg, #c7687b77, #21000a99 46%, #51082155 75%, #ffd8de88),
+    #721127 url('edition/kyohei.webp') center 50% / auto 48% no-repeat;
+  background-blend-mode: normal, luminosity;
+  color: #fff;
+}
+.leaf-sign b {
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  font: 700 min(12vw, 17svh, 172px)/1 var(--mincho);
+  letter-spacing: -0.075em;
+  opacity: 0.93;
+}
+.pagination .peek {
+  width: 204px;
+  border-bottom: 3px solid var(--wine);
+}
+.pagination .peek span {
+  font: 600 12px/1.4 var(--mincho);
+  color: var(--wine);
+}
+.background-notes {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+.background-notes summary {
+  display: none;
+}
+
+/* A single photograph, folded along the four characters of the name. */
+#selves {
+  background: #f5e9ec;
+  color: #170b0e;
+  overflow: auto;
+}
+#selves[open] {
+  display: flex;
+  padding: calc(3svh + env(safe-area-inset-top)) 0 calc(3svh + env(safe-area-inset-bottom));
+}
+.portrait-fold {
+  width: min(89vw, 141svh, 1600px);
+  margin: auto;
+  --gutter: clamp(16px, 2vw, 32px);
+}
+.fold-heading {
+  display: flex;
+  align-items: center;
+  gap: 2em;
+  padding: 0 0 clamp(14px, 2svh, 32px);
+}
+.fold-heading h2 {
+  font: 600 clamp(23px, min(3.25vw, 4.8svh), 66px)/1.22 var(--mincho);
+  letter-spacing: -0.065em;
+}
+.fold-heading h2 span {
+  color: #861634;
+}
+.fold-imprint {
+  font: 600 clamp(10px, 0.76vw, 14px)/1 var(--type);
+  letter-spacing: 0.15em;
+  color: #66122a;
+}
+.fold-heading .close {
+  margin-left: auto;
+  margin-right: -6px;
+  color: #72122e;
+}
+.portrait {
+  display: flex;
+  isolation: isolate;
+  aspect-ratio: 2.08;
+  background: #2a080f;
+  --letter: min(15.8vw, 25.1svh, 285px);
+}
+.face {
+  display: block;
+  position: relative;
+  width: 25%;
+  height: 100%;
+  isolation: isolate;
+  text-align: left;
+  color: #fff;
+  perspective: 1050px;
+}
+.face:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -5px;
+  z-index: 5;
+}
+.face:nth-child(1) {
+  --slot: 0%;
+  --delay: 0ms;
+  --photo: url('edition/issue-sept.webp');
+}
+.face:nth-child(2) {
+  --slot: 33.3333%;
+  --delay: 55ms;
+  --photo: url('edition/cover-s.webp');
+}
+.face:nth-child(3) {
+  --slot: 66.6667%;
+  --delay: 110ms;
+  --photo: url('edition/roll1-compact.webp');
+}
+.face:nth-child(4) {
+  --slot: 100%;
+  --delay: 165ms;
+  --photo: url('edition/pair-tea.webp');
+}
+.fold-sheet,
+.recto,
+.verso,
+.face-caption {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.fold-sheet {
+  transform-style: preserve-3d;
+  transition: transform 0.66s cubic-bezier(0.2, 0.76, 0.19, 1);
+}
+.recto,
+.verso {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background-color: #32101a;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+.recto {
+  background-image: url('edition/kyohei.webp');
+  background-position: var(--slot) 39%;
+  background-size: 400% auto;
+  filter: grayscale(1) contrast(1.06);
+}
+.verso {
+  transform: rotateY(180deg);
+  background-image: var(--photo);
+  background-size: cover;
+  background-position: center;
+}
+.face-caption {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(180deg, #100108ae, transparent 22%, transparent 52%, #0f0106ba 98%);
+  padding: var(--gutter) 0 3%;
+  pointer-events: none;
+}
+.face:not(:first-child) .face-caption {
+  border-left: 1px solid #ffffff65;
+}
+.face-caption b {
+  font: 600 var(--letter)/1.06 var(--mincho);
+  transition:
+    transform 0.58s var(--ease),
+    color 0.42s;
+}
+.face-caption small {
+  font: italic 400 clamp(18px, 2.1vw, 34px)/1 var(--serif);
+  display: flex;
+  width: 100%;
+  padding: 0 var(--gutter);
+  align-items: center;
+  justify-content: space-between;
+}
+.face-caption em {
+  font: 600 clamp(12px, 0.99vw, 18px)/1.35 var(--type);
+  letter-spacing: 0.08em;
+}
+.face[aria-pressed='true'] .fold-sheet {
+  transform: rotateY(-180deg);
+}
+.face[aria-pressed='true'] b {
+  transform: scale(0.59);
+  transform-origin: center 73%;
+}
+.face.speaking .face-caption {
+  box-shadow: inset 0 -5px #f1afbc;
+}
+.face.speaking b {
+  color: #ffdae1;
+}
+#selves[open] .face {
+  animation: unfold-portrait 0.62s var(--delay) var(--ease) backwards;
+}
+@keyframes unfold-portrait {
+  from {
+    transform: perspective(920px) rotateY(80deg);
+    opacity: 0;
+  }
+  to {
+    transform: perspective(920px) rotateY(0deg);
+    opacity: 1;
+  }
+}
+@media (hover: hover) {
+  .face[aria-pressed='false']:hover .fold-sheet {
+    transform: rotateY(-13deg);
+  }
+  .face[aria-pressed='false']:hover b {
+    transform: translateY(-5%);
+    color: #ffbbc9;
+  }
+  .face[aria-pressed='true']:hover .fold-sheet {
+    transform: rotateY(-167deg);
+  }
+}
+.fold-copy {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-top: clamp(12px, 2svh, 28px);
+  min-height: 58px;
+}
+.fold-copy p {
+  font: 600 clamp(17px, min(1.91vw, 3svh), 34px)/1.6 var(--mincho);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.fold-jumps {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 56px);
+  flex: none;
+}
+.fold-jumps a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  font: 600 clamp(12px, 0.97vw, 17px)/1.4 var(--type);
+  border-bottom: 1px solid;
+  color: var(--wine);
+  white-space: nowrap;
+}
+.fold-jumps a:hover {
+  color: #090909;
+}
+@media (max-width: 1100px) {
+  .fold-trigger {
+    gap: 6px;
+    margin-left: 2.4vw;
+  }
+  .fold-icon {
+    width: 22px;
+    height: 16px;
+  }
+}
+@media (min-width: 761px) and (max-width: 880px) {
+  .fold-trigger {
+    font-size: 10px;
+  }
+  .masthead .nav {
+    gap: 1.8vw;
+  }
+}
+@media (max-width: 760px) {
+  .fold-trigger {
+    margin: 0 2.1vw 0 auto;
+    font-size: clamp(10px, 2.75vw, 13px);
+    letter-spacing: 0;
+  }
+  body:not([data-current='cover']) .masthead .identity-info,
+  body[data-current='cover'] .masthead .identity-info span {
+    display: none;
+  }
+  .fold-icon {
+    width: 20px;
+    height: 15px;
+  }
+  .open-cross {
+    font-size: 14px;
+    margin-left: -4px;
+  }
+  .pagination .prev {
+    width: 44px;
+  }
+  .pagination .next {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    width: 66px;
+    min-height: 46px;
+  }
+  .pagination .next::before {
+    content: '次へ';
+    font: 600 11px/1.2 var(--type);
+    letter-spacing: 0;
+  }
+  [data-current='contact'] .pagination .next::before {
+    content: '表紙';
+  }
+  .pagination .count {
+    min-height: 44px;
+  }
+  .pagination .count i {
+    width: 8vw;
+  }
+  .portrait-fold {
+    width: 91vw;
+    --gutter: 10px;
+  }
+  .fold-imprint {
+    display: none;
+  }
+  .fold-heading {
+    gap: 0;
+  }
+  .fold-heading h2 {
+    font-size: 6.7vw;
+  }
+  .fold-heading .close {
+    width: 44px;
+    height: 44px;
+  }
+  .portrait {
+    aspect-ratio: 1.03;
+    --letter: 19.8vw;
+  }
+  .face-caption {
+    padding: 14% 0 11%;
+  }
+  .face-caption small {
+    display: block;
+    font-size: 18px;
+  }
+  .face-caption em {
+    display: block;
+    font-size: clamp(11px, 3.05vw, 16px);
+    margin-top: 7px;
+    letter-spacing: 0.025em;
+  }
+  .face-caption {
+    background: linear-gradient(#090104c9, transparent 32%, transparent 62%, #090104c9);
+  }
+  .fold-copy {
+    display: block;
+    min-height: 144px;
+    margin-top: 19px;
+  }
+  .fold-copy p {
+    font-size: clamp(16px, 4.68vw, 24px);
+    min-height: 2.2em;
+    line-height: 1.6;
+  }
+  .fold-jumps {
+    margin-top: 9px;
+    gap: 4vw;
+  }
+  .fold-jumps a {
+    font-size: clamp(11px, 3.16vw, 16px);
+    min-height: 48px;
+    font-weight: 600;
+  }
+  .background-notes summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #711028;
+    cursor: pointer;
+    min-height: 48px;
+    font: 600 clamp(13px, 3.55vw, 19px)/1.55 var(--mincho);
+    border-top: 1px solid;
+  }
+  .background-notes summary::-webkit-details-marker {
+    display: none;
+  }
+  .background-notes summary::after {
+    content: '＋';
+    font: 400 22px/1 var(--type);
+  }
+  .background-notes[open] summary::after {
+    content: '−';
+  }
+  #btc .bio-inner {
+    row-gap: 2.2svh;
+  }
+  #btc .spread,
+  #latest .spread,
+  #awards .spread {
+    padding-top: calc(var(--head) + 6px);
+    padding-bottom: calc(var(--foot) + 9px + env(safe-area-inset-bottom));
+  }
+  #latest .work-head {
+    margin-bottom: 1.25svh;
+    gap: 0.7svh;
+  }
+  #latest .work-foot {
+    margin-top: 1.15svh;
+    row-gap: 0;
+  }
+  #latest .work-foot .features {
+    margin-top: 0;
+  }
+  #latest #films.catalogue {
+    row-gap: 1.6svh;
+  }
+  #awards .honours {
+    width: 100%;
+  }
+  #awards .prize-art h2 {
+    font-size: 15vw;
+  }
+  #awards .proofs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2vw;
+    width: 100%;
+    margin: 1.8svh 0 3svh;
+    aspect-ratio: auto;
+  }
+  #awards .proofs a:nth-child(n) {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    rotate: 0deg;
+    padding: 3.7%;
+  }
+  #awards .proofs a video {
+    aspect-ratio: 1.26;
+    object-fit: cover;
+  }
+  #awards .proofs span {
+    font-size: clamp(9px, 2.39vw, 14px);
+    gap: 0.25em;
+    letter-spacing: -0.025em;
+  }
+  #awards .proofs span svg {
+    width: 0.78em;
+    height: 0.78em;
+  }
+  #awards .proofs small {
+    display: none;
+  }
+  #awards .prize-list li {
+    padding: 0.77em 0;
+  }
+}
+@media (max-width: 380px) {
+  [data-current='cover'] .masthead .identity-info {
+    display: none;
+  }
+  .fold-trigger {
+    gap: 5px;
+  }
+  .pagination .count i {
+    width: 6vw;
+  }
+}
+@media (max-width: 350px) {
+  [data-current='cover'] .signature {
+    font-size: 11px;
+  }
+  .masthead .fold-icon {
+    display: none;
+  }
+  #awards .proofs span svg {
+    display: none;
+  }
+}
+
+/* The miniature portrait changes as the four stories come into view. */
+body:not([data-current='cover']) .fold-icon {
+  flex: none;
+  align-items: stretch;
+  width: clamp(48px, 4.25vw, 76px);
+  height: clamp(32px, 2.8vw, 50px);
+}
+body:not([data-current='cover']) .fold-icon i {
+  background: #151515 url('edition/kyohei.webp') var(--slice) 40% / 400% auto no-repeat;
+  transform: skewY(-7deg);
+  opacity: 1;
+  filter: grayscale(1);
+  box-shadow: inset 1px 0 #ffffff40;
+}
+.fold-icon i:nth-child(1) {
+  --slice: 0%;
+  --reverse: url('edition/issue-sept.webp');
+}
+.fold-icon i:nth-child(2) {
+  --slice: 33.333%;
+  --reverse: url('edition/cover-s.webp');
+}
+.fold-icon i:nth-child(3) {
+  --slice: 66.667%;
+  --reverse: url('edition/roll1-compact.webp');
+}
+.fold-icon i:nth-child(4) {
+  --slice: 100%;
+  --reverse: url('edition/kyohei.webp');
+}
+body:not([data-current='cover']) .fold-icon i:nth-child(even) {
+  transform: skewY(7deg);
+}
+body:not([data-current='cover']) .fold-icon .read {
+  background-image: var(--reverse);
+  background-size: cover;
+  background-position: 50%;
+  filter: none;
+}
+body:not([data-current='cover']) .fold-icon .read:nth-child(2) {
+  background-position: 34% center;
+}
+body:not([data-current='cover']) .fold-trigger:hover .fold-icon i {
+  transform: skewY(0deg);
+}
+.fold-trigger {
+  font-family: var(--type);
+  text-transform: none;
+}
+.face:nth-child(2) .verso {
+  background-position: 34% center;
+}
+.face:nth-child(4) .verso {
+  background: none;
+}
+.face:nth-child(4) .verso::before,
+.face:nth-child(4) .verso::after {
+  content: '';
+  display: block;
+  height: 50%;
+  background: var(--photo) 0 35% / 200% auto no-repeat;
+}
+.face:nth-child(4) .verso::after {
+  background-position: 100% 29%;
+}
+.face:nth-child(3) .verso:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('edition/roll1-slr.webp') center/cover;
+  opacity: 0;
+}
+.face:nth-child(3).speaking .verso:after {
+  animation: test-tones 4s ease-in-out infinite alternate;
+}
+@keyframes test-tones {
+  0%,
+  15% {
+    opacity: 0;
+  }
+  88%,
+  100% {
+    opacity: 1;
+  }
+}
+.verso video {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fold-copy p {
+  line-break: strict;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.fold-copy p span {
+  display: inline-block;
+}
+@media (max-width: 760px) {
+  .face:nth-child(1) .verso,
+  .face:nth-child(1) .verso video {
+    background-position: 64% center;
+    object-position: 64% center;
+  }
+  .face:nth-child(2) .verso {
+    background-position: 34.7% 50%;
+  }
+  .face:nth-child(4) .verso::before,
+  .face:nth-child(4) .verso::after {
+    background-size: auto 110%;
+    background-position: 4% 0;
+  }
+  .face:nth-child(4) .verso::after {
+    background-position: 95% 0;
+  }
+  body:not([data-current='cover']) .fold-icon {
+    width: 37px;
+    height: 26px;
+  }
+  [data-current='cover'] .masthead .signature {
+    font-size: clamp(11px, 3.04vw, 13px);
+  }
+  [data-current='cover'] .masthead .identity {
+    gap: 7px;
+  }
+  [data-current='cover'] .masthead .fold-trigger {
+    margin-right: 1.6vw;
+  }
+  #latest .work-head {
+    margin-bottom: 1svh;
+  }
+  #latest #films.catalogue {
+    row-gap: 1.32svh;
+  }
+  #btc .bio-intro p:not(.rough-copy) {
+    line-height: 1.72;
+  }
+  #btc .bio-intro h2 {
+    margin: 0.41em 0 0.42em;
+  }
+  #btc .bio-intro p + p {
+    margin-top: 0.64em;
+  }
+  #btc .bio-inner {
+    row-gap: 1.55svh;
+  }
+  #btc .process {
+    width: 95%;
+    align-self: center;
+  }
+  #btc .spread {
+    padding-top: var(--head);
+    padding-bottom: calc(var(--foot) + env(safe-area-inset-bottom));
+  }
+  #editor .spread,
+  #sauna .spread,
+  #previs .spread,
+  #fdc .spread,
+  #menu .spread,
+  .hour .spread,
+  #seeing .spread {
+    padding-top: calc(var(--head) + 5px);
+  }
+  #sauna .spread,
+  #previs .spread,
+  #fdc .spread,
+  #menu .spread,
+  .hour .spread,
+  #seeing .spread,
+  #onair .spread {
+    padding-bottom: calc(var(--foot) + 10px + env(safe-area-inset-bottom));
+  }
+  #sauna .spread,
+  #seeing .spread,
+  #fdc .spread,
+  #menu .service-inner,
+  .hour .spread {
+    gap: 2.25svh;
+  }
+  #editor .narrator {
+    margin-bottom: 2svh;
+  }
+  #editor .narrator h2 {
+    margin: 0.65em 0 0.72em;
+  }
+  #editor .pressroom {
+    gap: 1.6svh;
+    padding-bottom: calc(var(--foot) + 1.6svh + env(safe-area-inset-bottom));
+  }
+  #editor .booklet {
+    width: min(61vw, 35svh);
+  }
+  #editor .narrator p,
+  #onair .narrator p,
+  #sauna .narrator p,
+  .hour .clock-copy p:not(.recollection, .why),
+  #previs .performer-intro p,
+  #fdc .field-copy p,
+  #seeing .lab-copy p {
+    line-height: 1.76;
+  }
+  #editor .narrator p + p:not(.breaking-point),
+  .hour .clock-copy p + p:not(.why),
+  #fdc .field-copy p + p,
+  #seeing .lab-copy p + p {
+    margin-top: 0.64em;
+  }
+  #editor .narrator .breaking-point + p {
+    margin-top: 0.09em;
+  }
+  #awards .prize-list h3 {
+    margin-bottom: 1em;
+  }
+  #awards .prize-list h3:not(:first-child) {
+    margin-top: 2em;
+  }
+  #awards .prize-list li {
+    padding: 0.68em 0;
+  }
+  #awards .proofs {
+    margin-bottom: 1svh;
+  }
+  #previs .pair-view {
+    margin-top: 1.55svh;
+  }
+  #fdc .field-copy h2 span {
+    font-size: 23vw;
+  }
+  #fdc .field-copy h3 {
+    margin: 0.42em 0;
+  }
+  #fdc .color-stack a {
+    width: min(43vw, 29svh);
+  }
+  #fdc .color-stack figcaption {
+    margin-top: 2svh;
+  }
+  #menu .rates dl div {
+    padding: 0.72em 0;
+  }
+  #menu .rates h3 {
+    margin: 0.4em 0;
+  }
+  #menu .rates p {
+    line-height: 1.78;
+  }
+  #sauna .keytag {
+    width: min(56vw, 24svh);
+  }
+  .hour .clock-copy {
+    padding-top: 2.2svh;
+  }
+  .hour .stopover {
+    margin-top: 1.75svh;
+  }
+  #onair .air-face {
+    height: clamp(224px, 61vw, 40svh);
+    min-height: 224px;
+  }
+  #onair .air-face .smile {
+    object-position: 50% 35%;
+  }
+  #contact .contact-movie {
+    height: 40svh;
+  }
+  #contact .contact-inner {
+    padding-top: calc(43svh - var(--head));
+    padding-bottom: 1.2svh;
+  }
+  #contact h2 {
+    margin: 2svh 0 1.5svh;
+  }
+  #contact nav {
+    margin-bottom: 2svh;
+  }
+}
+@media (max-width: 365px) {
+  body:not([data-current='cover']) .fold-icon {
+    width: 29px;
+    height: 22px;
+  }
+  .fold-trigger {
+    letter-spacing: -0.025em;
+  }
+  .fold-heading h2 {
+    font-size: 6.5vw;
+  }
+  .fold-jumps {
+    gap: 3.5vw;
+  }
+  .fold-jumps a {
+    letter-spacing: -0.03em;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .portrait-fold {
+    width: min(85vw, 124svh);
+  }
+  .fold-heading {
+    padding-bottom: 5px;
+  }
+  .fold-heading h2 {
+    font-size: 5.2svh;
+  }
+  .fold-imprint {
+    display: none;
+  }
+  .portrait {
+    aspect-ratio: 2.48;
+    --letter: 19svh;
+  }
+  .face-caption {
+    padding: 8px 0;
+  }
+  .face-caption small {
+    font-size: 12px;
+    display: flex;
+    padding: 0 6px;
+  }
+  .face-caption em {
+    font-size: 11px;
+    margin: 0;
+  }
+  .fold-copy {
+    display: block;
+    min-height: 75px;
+    margin-top: 9px;
+  }
+  .fold-copy p {
+    font-size: 15px;
+    min-height: 0;
+  }
+  .fold-jumps {
+    margin-top: 0;
+  }
+}
+
+/* Keep the spine readable as the fold narrows. */
+.leaf-sign {
+  container-type: inline-size;
+  background-size:
+    100% 100%,
+    auto 62%;
+}
+.leaf-sign b {
+  font-size: min(79cqw, 16svh, 164px);
+}
+.portrait {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.portrait.drawing,
+.portrait.drawing button {
+  cursor: grabbing;
+}
+.portrait.drawing .fold-sheet {
+  transition-duration: 0.43s;
+}
+.face:not(.speaking) .verso video {
+  opacity: 0;
+}
+.drag-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 1em;
+  font: 500 clamp(12px, 1vw, 16px)/1.6 var(--type);
+  color: #711028;
+}
+.drag-hint::before {
+  content: '↔';
+  font: 400 24px/1 var(--type);
+}
+@media (max-width: 760px) {
+  .fold-jumps:has(.drag-hint) {
+    margin-top: 0;
+  }
+  .drag-hint {
+    gap: 0.5em;
+  }
+}
+@media (min-width: 761px) and (max-height: 830px) {
+  #editor .spread,
+  #previs .spread,
+  #seeing .spread {
+    padding-top: calc(var(--head) + 0.5svh);
+    padding-bottom: calc(var(--foot) + 0.6svh);
+  }
+}
+@media (min-width: 761px) and (min-aspect-ratio: 3/2) {
+  #btc .process {
+    width: min(100%, 71.5svh);
+    justify-self: end;
+  }
+  #btc .bio-inner {
+    row-gap: 2.6svh;
+  }
+  #btc .credits {
+    padding-top: 2.1svh;
+  }
+  #previs h2 {
+    margin: 0.44em 0;
+  }
+  #previs .takes {
+    margin-top: 2svh;
+  }
+}
+
+/* Only the two visible pages are pinned, just for the duration of a turn. */
+.page > .spread.turn-surface {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  #contact .contact-inner p,
+  #contact .ps {
+    text-wrap: balance;
+  }
+}
+
+@media (max-width: 760px) {
+  .ps-copy span {
+    display: block;
+  }
+}
