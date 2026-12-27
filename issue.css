@@ -7033,6 +7033,11 @@ html.modal {
   background: #1a090e;
   container-type: inline-size;
 }
+.ip-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
 .ip-frame video {
   display: block;
   position: absolute;
@@ -7044,6 +7049,7 @@ html.modal {
   content: '';
   position: absolute;
   inset: 0;
+  pointer-events: none;
   z-index: 1;
   background: linear-gradient(0deg, #090408bb, transparent 34%);
 }
@@ -7067,9 +7073,12 @@ html.modal {
   align-items: center;
   gap: 0.55em;
   position: absolute;
-  z-index: 2;
-  top: 4.65%;
-  right: 6%;
+  z-index: 3;
+  top: max(0px, 4.65% - 14px);
+  right: 0;
+  padding: 0 6%;
+  min-height: 44px;
+  color: white;
   font: 500 clamp(11px, 3.1cqw, 21px)/1 var(--type);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.045em;
@@ -7086,7 +7095,7 @@ html.modal {
   margin-left: 0.4em;
   transition: transform 0.32s var(--ease);
 }
-.ip-person a {
+.ip-person figcaption a {
   display: flex;
   align-items: center;
   gap: 0.65em;
@@ -7095,33 +7104,74 @@ html.modal {
   border-bottom: 1px solid #f6e3e788;
   min-height: 44px;
 }
-.ip-person a svg {
+.ip-person figcaption a svg {
   width: 1.17em;
   height: 1.17em;
   stroke: currentColor;
   fill: none;
   stroke-width: 1.75;
 }
-.ip-person a .ip-up {
+.ip-person figcaption a .ip-up {
   width: 0.9em;
   height: 0.9em;
   margin-left: auto;
   transition: transform 0.32s var(--ease);
 }
-.ip-person a:hover,
-.ip-person a:focus-visible {
+.ip-person figcaption a:hover,
+.ip-person figcaption a:focus-visible {
   color: var(--petal);
   border-color: currentColor;
 }
-.ip-person a:is(:hover, :focus-visible) .ip-up {
+.ip-person figcaption a:is(:hover, :focus-visible) .ip-up {
   transform: translate(2px, -2px);
 }
-.ip-frame:is(:hover, :focus-visible) .ip-count svg {
+.ip-count:is(:hover, :focus-visible) svg {
   transform: translateX(4px);
 }
 .ip-person :focus-visible {
   outline: 2px solid var(--petal);
   outline-offset: 4px;
+}
+.ip-frame :focus-visible {
+  outline-offset: -3px;
+}
+.ip-photo:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 3px solid var(--petal);
+  pointer-events: none;
+}
+.ig-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22em;
+  white-space: nowrap;
+}
+.ig-name svg {
+  width: 0.64em;
+  height: 0.64em;
+  transition: transform 0.25s var(--ease);
+}
+.ip-model .ig-name svg,
+.ip-model .ig-name:is(:hover, :focus-visible) {
+  color: var(--petal);
+}
+.field .ig-name,
+.field .rates-link {
+  color: var(--accent);
+}
+.field .ig-name {
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+  text-decoration-thickness: 1px;
+}
+.field .rates-link {
+  white-space: nowrap;
+}
+.ig-name:is(:hover, :focus-visible) svg {
+  transform: translate(2px, -2px);
 }
 .index-art[data-chapter='ip'] :is(img, video) {
   object-position: 50% 6%;
@@ -7194,7 +7244,7 @@ html.modal {
   .ip-karen {
     grid-column: 2;
   }
-  .ip-person a {
+  .ip-person figcaption a {
     font-size: clamp(12px, 3.33vw, 17px);
     gap: 0.47em;
     padding: 0.6em 0 0.72em;
@@ -7236,7 +7286,7 @@ html.modal {
   .ip .spread {
     padding-inline: 5.25vw;
   }
-  .ip-person a {
+  .ip-person figcaption a {
     font-size: 11.5px;
   }
   .ip-fdc {

@@ -840,7 +840,7 @@ const voices = {
   ip: 'ふたりを育てています。',
   awards: '万博のスクリーンに。',
   cpp: 'つくりながら、試す。',
-  seeing: 'カメラもつくりました。',
+  seeing: 'カメラアプリを作った。',
   fdc: '現場に入ります。',
   menu: '来シーズンの一着を。',
   1406: '関内で、14時06分。',
@@ -897,7 +897,7 @@ function signPage(n) {
 const sides = [
   ['顔にはかけたくない。服も見せたい。', ['editor', '『JELLY』の頃'], ['btc', 'ラフとAI']],
   ['とうとう、文字を着せてしまいました。', ['latest', 'AI Films'], ['awards', '上映・受賞歴']],
-  ['好きな写りを、次も撮れるようにする。', ['seeing', 'カメラをつくる'], ['fdc', 'ブランドの現場へ']],
+  ['好きな写りを、次も撮れるようにする。', ['seeing', 'カメラアプリを作る'], ['fdc', 'ブランドの現場へ']],
   ['出るのも、編集するのも、私です。', ['previs', '自分プリビズ'], ['onair', 'サウナで出演']],
 ];
 const faces = $$('.face', selves);
@@ -2035,10 +2035,10 @@ main.addEventListener('touchcancel', () => {
 
   // The same 18-second folio runs at two editorial tempos. A manual turn
   // also works before playback or when the reader has disabled motion.
-  $$('.ip-frame').forEach((frame) => {
-    const video = $('video', frame),
-      counter = $('.ip-count b', frame);
-    const count = Number(frame.dataset.frames),
+  $$('.ip-count').forEach((nextPhoto) => {
+    const video = $('video', nextPhoto.closest('.ip-frame')),
+      counter = $('b', nextPhoto);
+    const count = Number(nextPhoto.dataset.frames),
       seconds = 18 / count;
     const index = () => Math.min(count - 1, Math.floor(video.currentTime / seconds));
     let pending = null;
@@ -2054,7 +2054,7 @@ main.addEventListener('touchcancel', () => {
     }
     video.addEventListener('timeupdate', updateCount);
     video.addEventListener('loadedmetadata', seek);
-    frame.addEventListener('click', () => {
+    nextPhoto.addEventListener('click', () => {
       pending = ((pending ?? index()) + 1) % count;
       updateCount();
       if (!video.hasAttribute('src')) video.src = 'edition/' + video.dataset.loop + '.mp4';
